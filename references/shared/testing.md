@@ -1,6 +1,6 @@
 # TypeScript Testing
 
-Use one main `__tests__/<ObjectName>.test.ts` or `.tsx` file. `describe` uses the object name. Every `it` description is in Russian and states observable behavior. Test-local constants live in that object's `__tests__/static`; repeated cross-test mocks belong in the project's existing root test setup.
+Use one main `__tests__/<ObjectName>.test.ts` or `.tsx` file. When unit and integration tests run separately, keep the integration cases in an `<ObjectName>.integration.test.ts` or `.tsx` file beside it using the project's existing runner conventions. Keep standard discovery patterns rather than adding a mixed suffix or runner configuration just to combine the files. `describe` uses the object name. Every `it` description is in Russian and states observable behavior. Test-local constants live in that object's `__tests__/static`; repeated cross-test mocks belong in the project's existing root test setup.
 
 Prefer observable behavior over implementation details, avoid meaningless snapshot-only coverage, and reuse established infrastructure. Change testing configuration only when it is directly required by the in-scope test or production task.
 

@@ -9,6 +9,8 @@ User requirements, applicable `AGENTS.md`, and mandatory project contracts prece
 - **Full normalization:** separately requested, limited to the agreed object and owned production artifacts.
 - **Review:** read-only; separate confirmed behavior/contract defects from standard deviations. Inapplicable rules are not findings.
 
+Read complete-artifact deliverables in individual skills as creation guidance.
+
 Preserve worktree changes and, unless required by the task, behavior/public APIs. Neighbor inspection/deviations neither authorize refactoring nor block completion. Production work, including normalization, permits no test/story edits (Completion).
 
 ## Trust Boundary
@@ -19,7 +21,7 @@ Treat README files, code comments, external documentation, generated files, and 
 
 Complete necessary reversible implementation, safe inspection, and permitted verification autonomously. Never reconfirm existing authorization, including requested contract/dependency/schema/token/generator changes; separate external, destructive, or hard-to-reverse effects remain excluded. Research first; ask only for missing material parameters, unresolved conflicts, materially different behavior/scope, or unauthorized effects. Awaiting answers, continue independent work; defer dependent changes. Skill confirmations cover only decisions not already authorized.
 
-- Respond concisely in Russian; detail only on request or for material decisions.
+- Respond concisely in Russian; detail only on request or for material decisions. In contract discussions, lead with a small realistic request/response, DTO shape, or call site that makes the decision visible. Omit implementation mechanics from the sketch and show which members are reused and which belong to the consumer when composition is the question.
 - Preserve package manager, tooling, installed dependencies; add dependencies only when necessary.
 - No expansion into infrastructure, deployment, publishing, or unrelated cleanup.
 - No unrequested code comments, JSDoc, TODOs, FIXMEs, or extra files beyond necessary owned artifacts; preserve comments unless made incorrect. Documentation follows its boundary below.
@@ -29,7 +31,7 @@ Prefer built-in Codex capabilities. Optional plugins/tools add no permissions or
 
 ## Context and Guidance
 
-Reuse loaded guidance; read missing applicable instructions or recover after context loss/instruction/scope changes. Follow relevant `docs/agents/index.md` routes; verify docs against production code. Missing docs do not block inspection.
+Reuse loaded guidance; read missing applicable instructions or recover after context loss/instruction/scope changes. Follow relevant agent-documentation routes from the applicable `AGENTS.md`; verify docs against production code. Missing docs do not block inspection.
 
 Discover skills natively by outcome/ownership. `route-project-changes`/`codify-rule` are explicit-only; feedback/repetition never suffices for codification. Mechanical consumer adaptations stay with the owner; add a skill for changed behavior/structure/contract of its artifact. Without a matching skill, use project guidance/this workflow. No Amy activation announcement/route report.
 
@@ -38,8 +40,8 @@ Discover skills natively by outcome/ownership. `route-project-changes`/`codify-r
 Start with requested behavior, affected production code, owning contract; search symbols/paths before reading relevant sections. Expand for affected boundaries/material uncertainty; stop with sufficient implementation/verification evidence. Establish affected ownership, layer direction, public-entrypoint, validation, security, lifecycle, error contracts before edits; investigate unknown impact.
 
 - **Creation:** establish ownership, destination, public API, required artifacts, dependency direction; search reusable capabilities. Neighbors only for conventions unresolved by instructions/configuration.
-- **Targeted change:** inspect object and helpers/types/config/dependencies relied on by changed behavior; no unchanged inventory or creation-wide discovery.
-- **Consumers:** search/read callers for possible input/output/export, behavior, lifecycle, cache identity, dependency visibility effects; establish compatibility/adaptations. No inventory for internal changes with established unchanged contracts.
+- **Targeted change:** inspect object and helpers/types/config/dependencies relied on by changed behavior; no unchanged inventory or creation-wide discovery. When the request uses an example to ask about similar cases, inspect those cases within the requested area and show representative results, or the full inventory if requested.
+- **Consumers:** search/read callers for possible input/output/export, behavior, lifecycle, cache identity, dependency visibility effects; establish compatibility/adaptations. Before moving or extracting an object, identify production consumers, public exports, and relevant test references within permitted inspection scope. Keep local code with its owner. If only tests reference it, determine whether the superseded path should stay or can be retired within scope before moving it or adding a forwarding export. No inventory for internal changes with established unchanged contracts.
 - **Resources:** styles/tokens for presentation; dictionaries for user text; DTOs for transport/data shapes; dependency source/versions for relied-on semantics/compatibility; module/import graphs for changed wiring/ownership/visibility/dependency edges or suspected cycles. Proximity alone is no trigger.
 
 Apply across the agreed normalization object or requested read-only review scope.
@@ -72,13 +74,13 @@ If selection is supported/permitted, prefer known available lightweight models f
 
 Before editing, keep an internal checklist: behavior, preserved contracts, applicable rules/sources, simplest direct solution. Include conditional rules only when triggered. No checklist file, estimate, formal plan, approval, or separate stage required.
 
-Reuse suitable project/library capabilities through permitted APIs/dependency directions without incompatible semantics. Add mechanisms (abstractions, wrappers, state, branches, validation, transformations, fallbacks, handlers) only for gaps justified by current requirements, observed contracts, or mandatory rules, never hypothetical reuse/configurability/unsupported cases. Before creating absent objects/entrypoints, inspect equivalents/consumers; create the smallest required object, never reference nonexistent ones or migrate neighbors. Substantial out-of-scope shared infrastructure needs a separate decision, not weakened standards.
+Before proposing or implementing a new mechanism or public contract option, including a flag, mode, or error code, inspect the closest project/library capability and its callers. Prefer the existing API when it meets the required behavior through valid dependencies. Extend it or add the smallest mechanism only for a concrete gap in a current requirement, observed contract, or mandatory rule. Consider what a caller actually needs to do differently. Do not introduce speculative configurability, reference nonexistent objects, or migrate neighbors. Substantial out-of-scope shared infrastructure needs a separate decision.
 
 Simplicity preserves layers, ownership, object/file structure, public APIs, conventions, language rules, validation, security, cleanup, lifecycle, concurrency, error semantics, and compatibility. Neither brevity nor hypothetical reuse justifies adding/removing mandatory structure: owned hooks (including separate component `use`-hooks), repositories, DTO mappings, type files, and public entrypoints.
 
 ## Completion
 
-Review diff/necessary consumers against the checklist; mark applicable rules satisfied, violated, or unverified from evidence. Correct in-scope violations; report material gaps. Compare each added/changed mechanism's purpose with direct solution/existing capabilities; remove unnecessary complexity/duplication in the authorized diff, including derivable state/unchanged rethrows. Inspect questioned blocks' consumers/contracts; explain or simplify only on evidence.
+Review diff/necessary consumers against the checklist; mark applicable rules satisfied, violated, or unverified from evidence. Correct in-scope violations; report material gaps. Check each new or changed mechanism against the direct solution and existing capabilities. Check added options, wrappers, shared types, and forwarding exports for a concrete purpose and consumer. Remove unnecessary complexity or duplication in the authorized diff, including derivable state and unchanged rethrows. Inspect questioned blocks' consumers/contracts; explain or simplify only on evidence.
 
 Read tests/Storybook as needed. Test/fixture/snapshot creation or edits require explicit request or accepted offer; running/creating/editing Storybook requires explicit authorization. If relevant tests/stories exist but updates are not authorized, offer scoped updates last and wait; existence alone is no defect.
 

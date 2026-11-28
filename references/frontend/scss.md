@@ -13,7 +13,7 @@
 ## Selectors and Values
 
 - `.root` styles the top DOM element. Attach state variants such as disabled or error to `.root`, and nest descendant state styling under the root state.
-- Prefer existing custom properties, variables, mixins, and tokens. A new color or token requires approval.
+- Prefer existing custom properties, variables, mixins, and tokens. An explicit request for a new color or token authorizes that addition. Ask only when a material palette decision falls outside the request or cannot be resolved from the project design.
 - Literal colors appear only in the token-definition layer. `transparent`, `currentColor`, `inherit`, and values derived from approved tokens with `color-mix` or an approved Sass function are allowed elsewhere.
 - Prefer pixel values divisible by four. Exempt 1px/2px borders, outlines, separators, optical adjustments; typography and line-height; fluid/intrinsic values; aspect ratios; transforms; runtime custom-property values; breakpoints; and installed-primitive requirements. Other exceptions require a concrete design or runtime reason.
 - Allowed units are semantic unitless values; `px`; `%`, `rem`, `em`, `ch`; `vw`, `vh`, `dvh`, `svh`, `lvh`; `fr`; `deg`; `ms`, `s`. Prefer `rem` for root-scalable typography, `em` for intentionally element-relative sizing, and `ms` for ordinary sub-second motion.

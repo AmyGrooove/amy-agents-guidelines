@@ -19,4 +19,4 @@ Read [workflow and authority](../../references/shared/workflow-and-authority.md)
 
 ## Expected Result
 
-Produce the complete component object and necessary consumers, with its public props, owned logic and styles, accessible interaction, and public entrypoint. Verify the owned-hook contract against [React component objects](../../references/frontend/react.md#component-objects) when props or owned logic are affected.
+For creation, produce the component with its required public props, owned logic and styles, accessible interaction, and public entrypoint. For a targeted change, update the affected parts. In either case, adapt necessary consumers. For a review, report findings within scope. Check the owned-hook contract against [React component objects](../../references/frontend/react.md#component-objects) when props or owned logic are affected.

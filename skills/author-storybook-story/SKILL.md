@@ -9,7 +9,7 @@ description: Use when working on explicitly requested Storybook stories, scenari
 
 Create, change, or review an explicitly requested Storybook story artifact. An accepted offer to inspect and update existing files supplies this authorization.
 
-Activate for a direct semantic request to add, repair, or update a story, scenario, args, argTypes, or Storybook component documentation. Do not activate for ordinary component changes, generic visual checking, or possible story impact without confirmation. Automatic discovery is allowed, but the story artifact must be explicit.
+Activate for a direct semantic request to add, repair, update, or review a story, scenario, args, argTypes, or Storybook component documentation. Do not activate for ordinary component changes, generic visual checking, or possible story impact without confirmation. Automatic discovery is allowed, but the story artifact must be explicit.
 
 ## Context and References
 
@@ -19,4 +19,4 @@ Read [workflow and authority](../../references/shared/workflow-and-authority.md)
 
 ## Expected Result
 
-Produce the requested top-level story file with complete prop documentation and meaningful distinct scenarios. Verify its metadata and rendering against the installed Storybook contract.
+For creation, write the requested top-level story with complete prop documentation and meaningful distinct scenarios. For a targeted change, update only the affected parts. For a review, report findings within scope. Verify affected metadata against the installed Storybook contract and check rendering when Storybook execution is authorized.

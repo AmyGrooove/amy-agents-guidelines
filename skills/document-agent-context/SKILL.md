@@ -7,23 +7,25 @@ description: Use when the user requests agent documentation or AGENTS.md routing
 
 ## Purpose and Audience
 
-Maintain project memory for future coding agents. Write `AGENTS.md` and `docs/agents/**` in English for agent retrieval and use, regardless of the user's language. The documents are operational context, not user documentation: help an agent find existing capabilities, reuse their APIs, understand entity relationships and contracts, and avoid duplicate or incompatible implementations. Keep facts concise, specific, and linked to production sources. Documentation helps locate code; inspect current code before relying on a claim.
+Maintain project memory for future coding agents. Write `AGENTS.md` and agent documentation in English regardless of the user's language. The documents are operational context, not user documentation: help an agent find existing capabilities, reuse their APIs, understand entity relationships and contracts, and avoid duplicate or incompatible implementations. Keep facts concise, specific, and linked to production sources. Documentation helps locate code; inspect current code before relying on a claim.
 
 Read [workflow and authority](../../references/shared/workflow-and-authority.md) once.
 
 ## Creation and Maintenance Boundary
 
-Create the project-wide map only on a direct user request to initialize or generate agent documentation. An existing `AGENTS.md` alone does not authorize creating `docs/agents/index.md`. A newly created project may receive agent documentation when the user's request includes it; project creation alone does not require documentation.
+Create the project-wide map only on a direct user request to initialize or generate agent documentation. An existing `AGENTS.md` alone does not authorize creating an index. A newly created project may receive agent documentation when the user's request includes it; project creation alone does not require documentation.
 
-Treat a documented subject as an entity, capability, integration, or contract already described in `AGENTS.md` or `docs/agents/**`, not merely a source file that already exists. During authorized implementation, automatically update affected existing documents when the behavior, fields, API, dependencies, or constraints of a documented subject change. Add newly discovered details to that subject's existing document when they help future agents use or change it correctly. Update existing incoming routes when needed. Load this skill for maintenance only when those existing facts need updating or useful new facts have been established; an implementation edit that leaves documentation accurate adds no documentation route. This maintenance needs no separate prompt.
+Treat a documented subject as an entity, capability, integration, or contract already described in `AGENTS.md` or its routed agent documentation, not merely a source file that already exists. During authorized implementation, automatically update affected existing documents when the behavior, fields, API, dependencies, or constraints of a documented subject change. Add newly discovered details to that subject's existing document when they help future agents use or change it correctly. Update existing incoming routes when needed. Load this skill for maintenance only when those existing facts need updating or useful new facts have been established; an implementation edit that leaves documentation accurate adds no documentation route. This maintenance needs no separate prompt.
 
 Do not document a newly introduced subject just because implementation created it, even if a related area is documented. Do not create a new topic, area, or project-wide map without a user request. If an existing shared contract changes because of the new subject, keep that already documented contract accurate, without turning the new subject into a new topic. If an existing document cannot remain accurate without a new file, finish the implementation and suggest that specific addition.
 
 ## Structure and Routing
 
-- Root `AGENTS.md`: concise project orientation, core capabilities and boundaries, important working rules, and a relative link to `docs/agents/index.md`. Make it useful on its own while keeping details in routed documents.
-- `docs/agents/index.md`: project-wide capability map and conditional routes to independently meaningful areas.
-- `docs/agents/<area>/index.md`: the area's responsibilities, available APIs or entities, and routes to its topics or subareas.
+Use the location explicitly requested by the user. Otherwise follow the existing agent-documentation route in the applicable `AGENTS.md`, including routes such as `docs/agents/index.md`. Default to `agents/index.md` when initializing without an existing route. Migrating an existing map requires a request.
+
+- Root `AGENTS.md`: concise project orientation, core capabilities and boundaries, important working rules, and a relative link to the selected index. Make it useful on its own while keeping details in routed documents.
+- Root index: project-wide capability map and conditional routes to independently meaningful areas.
+- `<area>/index.md` under the selected documentation root: the area's responsibilities, available APIs or entities, and routes to its topics or subareas.
 - Topic documents: actionable facts about a capability, entity, integration, or contract, with links to production entrypoints and consumers.
 
 Group by responsibility, domain, or integration instead of mirroring every source directory. Each route says when to read its target and uses a relative Markdown link. Route by task intent and affected source paths where useful. Every topic must be reachable from the root index. Indexes guide selection without repeating topic details. Avoid placeholders and empty directories.

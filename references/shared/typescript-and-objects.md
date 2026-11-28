@@ -17,6 +17,8 @@
 
 Validate untrusted input at its owning boundary. Repeat a check, normalization, conversion, or fallback only when a distinct trust boundary or supported contract requires it. Preserve checks needed at runtime; a TypeScript type alone does not validate external data. Keep supported absence and error behavior explicit rather than replacing failures with invented defaults.
 
+Share types or helpers for a common meaning, invariant, or behavior. Compare contracts before unifying similar shapes. Extract a helper, factory, or intermediate type when it puts a real responsibility in one place or makes the caller clearer. The call site should show what the abstraction does without requiring the reader to follow an extra layer.
+
 ## Types, Naming, and Exports
 
 - DTOs, types, and interfaces may share a file when they form a cohesive definition. Split independent definitions into separate files when the separation is logically meaningful and improves readability. Keep nested or supporting definitions used only by that DTO or type in the same file; do not extract them solely to satisfy one object per file.
@@ -25,7 +27,8 @@ Validate untrusted input at its owning boundary. Repeat a check, normalization, 
 - Constants use `SCREAMING_SNAKE_CASE`, normally one per file.
 - Prefer named exports with separate `export` and `export type` statements. Avoid defaults and star exports except framework-required defaults.
 - Predicate functions normally start with `checkIs`; reuse concise existing guards such as `isNil`, `isString`, or `isObject`.
-- Boolean names use `is`, `has`, `can`, or `should`. Internal handlers use `handle<Name>` and public callback props use `on<Name>`.
+- Choose names that identify the domain concept at the call site. Qualify ambiguous names when nearby values represent different concepts. Boolean names use `is`, `has`, `can`, or `should` and make the effect of `true` clear. Preserve external field names required by a contract.
+- Internal handlers use `handle<Name>` and public callback props use `on<Name>`.
 - More than two authored semantic parameters become one `I<Name>Props` object. Framework/library callbacks and `AbortSignal` are exceptions.
 
 ## Files and Object Shape

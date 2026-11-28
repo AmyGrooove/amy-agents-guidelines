@@ -1,5 +1,7 @@
 # Backend Contracts
 
+For new or changed optional request fields, specify the effect of omission and any explicit values that change behavior. For booleans, state the effect of `true` and `false` as well as the default. Distinguish `{}` or `null` from omission where validation or behavior differs.
+
 Return a successful response DTO directly, without a universal `data` wrapper. A paginated endpoint uses an explicit response DTO whose pagination fields belong to that endpoint contract.
 
 Return failures as:

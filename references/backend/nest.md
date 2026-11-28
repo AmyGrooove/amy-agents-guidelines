@@ -18,6 +18,8 @@ Endpoint services map persistence documents to response DTOs or explicit respons
 
 DTO folders may contain `body`, `query`, `params`, and `response`. Files use `<name>.<kind>.ts`; class names end in `Dto` and do not use `I` or `T`. Input DTOs use `class-validator`; use `class-transformer` only for a real transformation. Describe endpoint contracts with stable Swagger/OpenAPI decorators.
 
+Reuse DTO fields through established composition when their meaning, transport shape, validation, and transformations agree. Keep route-specific differences explicit in the owning DTO and preserve its defaults and accepted values. Keep transport DTOs at the HTTP boundary when application or persistence inputs have different semantics.
+
 Prefer the global `ValidationPipe` configuration above. ObjectId conversion is explicit through an approved pipe or transform. Public params and OpenAPI describe ObjectId as a string; the pipe validates and converts it, and the service receives `Types.ObjectId`. Do not create a standalone `validateDto` baseline helper.
 
 Custom Nest decorators use PascalCase and the function-object structure. Existing queue or scheduler plumbing may be maintained by the Nest module skill, but do not invent a new standard without a separate approved design.
