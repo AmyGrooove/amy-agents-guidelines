@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "amy-agents-guidelines",
-  "version": "4.0.4",
+  "version": "4.1.1",
   "description": "Skills for TypeScript, React, and NestJS development with Amy's standards and scoped project AGENTS.md documentation.",
   "author": {
     "name": "AmyGrooove",
@@ -18,7 +18,7 @@
       "interface": {
         "displayName": "Amy Agents Guidelines",
         "shortDescription": "TypeScript & project standards",
-        "longDescription": "Amy Agents Guidelines helps developers and coding agents apply Amy's standards to TypeScript projects. Specialized skills cover React components and reusable hooks, Effector models, TanStack Query APIs, shared SCSS, NestJS endpoints and infrastructure modules, and Mongoose schemas and repositories. It also guides new Next.js, Vite, and NestJS project setup, standalone TypeScript utilities, and code placement and dependency boundaries. On request, it creates project AGENTS.md and routed agent documentation, persists selected working rules, and authors TypeScript tests and Storybook stories. During authorized implementation, it maintains affected documentation for already documented subjects; new documentation topics require a request. Explicit user instructions, project AGENTS.md, and mandatory project contracts take precedence over Amy's standards. The plugin provides skills and reference guidance; it does not bundle an MCP server.",
+        "longDescription": "Amy Agents Guidelines helps developers and coding agents apply Amy's standards to TypeScript projects. Specialized skills cover React components and reusable hooks, Effector models, TanStack Query APIs, shared SCSS, NestJS endpoints and infrastructure modules, and Mongoose schemas and repositories. It also guides new Next.js, Vite, and NestJS project setup, standalone TypeScript utilities, and code placement and dependency boundaries. On request, it creates project AGENTS.md and routed agent documentation, persists selected working rules, and authors TypeScript tests and Storybook stories. During authorized implementation, it maintains affected documentation and captures reusable user corrections in projects with an enabled feedback route. New documentation topics require a request. Explicit user instructions, project AGENTS.md, and mandatory project contracts take precedence over Amy's standards. The plugin provides skills and reference guidance; it does not bundle an MCP server.",
         "developerName": "AmyGrooove",
         "category": "Developer Tools",
         "capabilities": [

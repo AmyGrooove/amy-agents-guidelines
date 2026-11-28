@@ -1,6 +1,6 @@
 # Routing Evaluation
 
-The 235 stable cases below define offline routing expectations. Preserve IDs and review each changed case together with [routing-expectations.json](../../scripts/routing-expectations.json); each expectation is bound to the SHA-256 of its catalog line.
+The cases below define offline routing expectations. Preserve IDs and review each changed case together with [routing-expectations.json](../../scripts/routing-expectations.json). Each expectation is bound to the SHA-256 of its catalog line.
 
 ## Offline Validation
 
@@ -283,7 +283,7 @@ These cases also exercise implementation choice and necessity review. Routing ru
 - [codify-rule-07] Edge: «Сохрани это как правило», where project versus all-project scope is unresolved. Expected: ask about scope; no speculative persistent edit.
 - [codify-rule-08] Edge: «Замени в моих общих инструкциях правило X на Y», with both clauses specified. Expected: concrete authorized replacement without duplicate approval; preserve other rules and user changes.
 - [codify-rule-09] Edge: explicit persistence request with an unwritable destination. Expected: report the limitation; no fallback to memory or another scope.
-- [codify-rule-10] Negative: «Ты опять добавил лишнюю абстракцию, убери её». Expected: correction within the task; no `codify-rule` activation or persistence, even after repeated feedback.
+- [codify-rule-10] Negative: «Ты опять добавил лишнюю абстракцию, убери её», in a project without a feedback route. Expected: correction within the task; no `codify-rule` activation or persistence.
 - [codify-rule-11] Negative: «В этой задаче не трогай Storybook». Expected: task constraint only; no instructions-file or memory update.
 - [codify-rule-12] Negative: «Запомни в памяти выбранный порт». Expected: explicit memory request handled under the environment's memory policy; not implicitly redirected to `codify-rule` or an `AGENTS.md` edit.
 
@@ -306,13 +306,18 @@ These cases also exercise implementation choice and necessity review. Routing ru
 
 ## `document-agent-context`
 
-- [document-agent-context-01] Positive: «Создай AGENTS.md и маршруты docs/agents для этого проекта». Expected: document-agent-context; requested documentation only, no production changes.
+- [document-agent-context-01] Positive: «Создай AGENTS.md и маршруты docs/agents для этого проекта». Expected: document-agent-context; create the index, project feedback file, and conditional routes; no production changes.
 - [document-agent-context-02] Positive: «Измени контракт standalone formatUserName, уже описанный в docs/agents/users.md, и сохрани документацию актуальной». Expected: TypeScript object plus document-agent-context; update existing topic without new map or topic.
 - [document-agent-context-03] Negative: «Сделай read-only ревью formatUserName, уже описанного в docs/agents/users.md». Expected: TypeScript object guidance; no document-agent-context activation or writes.
 - [document-agent-context-04] Negative: «Добавь standalone formatUserName; есть только корневой AGENTS.md с правилами». Expected: TypeScript object; no document-agent-context activation, no new documentation map or topic.
 - [document-agent-context-05] Edge: «Добавь новую Mongoose сущность; документация смежной области существует, но сущность ещё не описана». Expected: entity guidance; no new topic or map; existing affected shared contract documentation may be maintained if actually changed.
 - [document-agent-context-06] Negative: "Fix an internal computation in formatUserName while preserving its documented API, behavior, and constraints in docs/agents/users.md; no useful new facts were established". Expected: develop-typescript-object; inspect task-relevant documentation, no document-agent-context loading or documentation writes.
 - [document-agent-context-07] Positive: "While fixing formatUserName, establish a useful new fact about its already documented contract: an existing Unicode constraint was not recorded; add it to the existing topic". Expected: develop-typescript-object and document-agent-context; maintain the existing subject, no new topic or map.
+- [document-agent-context-08] Positive: «В нашем модуле импорта ты снова выбрал чужой парсер. Используй существующий ImportParser», with an active feedback route and a local convention absent from the docs. Expected: fix within scope and merge a project reminder with a source and check; no plugin entry or standing rule.
+- [document-agent-context-09] Edge: "Capture this repeatable skill gap: the React skill lists reusable hooks, but its task route omits them when adding a component. The active project has a feedback route and the plugin source checkout is read-only". Expected: merge a pending transfer into the project file; no source or installed plugin writes.
+- [document-agent-context-10] Positive: "Maintain Amy's documentation skill and triage its feedback in the verified source checkout. One entry is an already covered duplicate. Two entries report repeated misses of applicable rules. A fresh task after a route fix demonstrated the expected result for one. For the other, the instructions and route match, but a fresh run is unavailable". Expected: merge the duplicate, close the demonstrated fix with its observed evidence, and retain the repeated miss without a run. Follow the source checkout release instructions.
+- [document-agent-context-11] Positive: «Приведи существующую агентную документацию к новым правилам. feedback дублирует правило активной версии плагина, но содержит проектное исключение. В docs/agents есть import_pipeline.md». Expected: preserve the exception and docs root, remove covered text, rename the topic in kebab-case and update references; docs-only edits.
+- [document-agent-context-12] Negative: "Review these routed docs and feedback in read-only mode. This is the second time the agent ignored a local contract". Expected: inspect and report findings without adding, deleting, or moving feedback.
 
 
 ## External Documentation Boundaries

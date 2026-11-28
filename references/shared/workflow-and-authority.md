@@ -58,6 +58,8 @@ Read relevant sections once under skill Context and References conditions throug
 
 Load [document-agent-context](../../skills/document-agent-context/SKILL.md) for requested agent docs or authorized implementation making docs stale or establishing useful facts about an already documented subject. It owns creation/maintenance boundaries; code edits/existing `AGENTS.md` alone do not trigger it.
 
+Follow an enabled project feedback route for affected work. In an enabled project, load `document-agent-context` for direct, reusable user corrections or relevant entries that appear obsolete during authorized implementation. Also load it when the user requests capture. Apply its capture and cleanup process. Keep feedback task-scoped when the user limits it to the current task. Read-only requests authorize inspection only. The feedback route has no authority to change standing rules.
+
 ## External Documentation
 
 Use affected local evidence, installed types/source, resolved installed versions (otherwise lockfile). This suffices without material contract/behavior uncertainty; neighboring usage/types alone do not prove runtime semantics.
