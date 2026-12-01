@@ -47,13 +47,13 @@ export function verifyInstallation(source, installed) {
   for (const root of [source, installed]) {
     const result = verifyPlugin([root]);
     if (result.errors.length) throw new Error(result.errors.join('\n'));
-    if (result.skillCount !== 16) throw new Error(root + ': expected all 16 skills');
+    if (result.skillCount !== 17) throw new Error(root + ': expected all 17 skills');
   }
   const expected = snapshot(source);
   const actual = snapshot(installed);
   if (JSON.stringify(expected) !== JSON.stringify(actual)) throw new Error('Installed files differ from source');
   const manifest = JSON.parse(readFileSync(containedPath(installed, 'plugin.json'), 'utf8'));
-  return { status: 'pass', version: manifest.version, skills: 16, files: Object.keys(actual).length, modelBehaviorEvaluated: false };
+  return { status: 'pass', version: manifest.version, skills: 17, files: Object.keys(actual).length, modelBehaviorEvaluated: false };
 }
 
 export function verifyTemporaryInstallation(source = sourceRoot) {

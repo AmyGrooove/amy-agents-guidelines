@@ -9,9 +9,9 @@ const clean = { reads: [], violations: [], unknown: [] };
 const contract = caseById('route-project-changes-04').contract;
 const decision = structuredClone(contract.decisions[0]);
 
-test('all 240 scenarios and 16 skill boundaries remain available offline', () => {
- assert.equal(suite.cases.length, 240);
- assert.equal(names.length, 16);
+test('all 243 scenarios and 17 skill boundaries remain available offline', () => {
+ assert.equal(suite.cases.length, 243);
+ assert.equal(names.length, 17);
  for (const skill of suite.skills) assert.match(skill.description, /^Use when /);
  for (const item of suite.cases) for (const expected of item.contract.decisions) assert.equal(validateDecision(expected, names), expected);
 });

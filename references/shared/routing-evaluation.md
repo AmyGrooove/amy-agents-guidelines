@@ -83,6 +83,12 @@ These checks make no API or model calls. They do not establish native discovery,
 - [develop-react-hook-09] Edge: «Добавь hook только для внутреннего Carousel». Expected: component when exclusively owned.
 - [develop-react-hook-10] Edge: «Используй hook в Next.js Server Component». Expected: hook with the smallest client boundary; confirm only for material public architecture change.
 
+## `design-web-ui`
+
+- [design-web-ui-01] Positive: «Спроектируй и реализуй React-страницу настроек с формой. Продумай композицию, визуальную иерархию и мобильный вид». Expected: design-web-ui plus develop-react-component.
+- [design-web-ui-02] Positive: «По скриншоту объясни, почему экран выглядит перегруженным, и предложи визуальные правки. Код не меняй». Expected: design-web-ui only and read-only critique.
+- [design-web-ui-03] Negative: «Исправь обработчик сохранения в React-компоненте, внешний вид задан». Expected: develop-react-component only.
+
 ## `develop-react-component`
 
 - [develop-react-component-01] Positive: «Создай компонент `UserCard`». Expected: component.

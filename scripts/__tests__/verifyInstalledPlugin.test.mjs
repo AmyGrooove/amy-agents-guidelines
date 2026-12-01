@@ -59,11 +59,11 @@ test('snapshot rejects a symlink root and computes fresh hashes after changes', 
   assert.throws(() => snapshot(join(other, 'linked')), /symbolic links|junctions/);
 });
 
-test('isolated installation validates all 16 skills without modifying source', () => {
+test('isolated installation validates all 17 skills without modifying source', () => {
   const before = snapshot(source);
   const result = verifyTemporaryInstallation(source);
   assert.equal(result.status, 'pass');
-  assert.equal(result.skills, 16);
+  assert.equal(result.skills, 17);
   assert.equal(result.modelBehaviorEvaluated, false);
   assert.equal(result.files, Object.keys(before).length);
   assert.deepEqual(snapshot(source), before);
