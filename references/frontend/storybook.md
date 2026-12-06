@@ -11,8 +11,8 @@ The story file must:
 - use `args` for optional defaults and unavoidable required props;
 - document all props with `argTypes`;
 - define a `TStory` alias;
-- include `DocsPreview` with tags set to `!dev`;
-- add meaningful distinct per-state or per-prop stories;
-- use a custom `render` only when necessary.
+- export `DocsPreview` as the first story with `tags: ['!dev']`. Use a parameterless render of the base component with its defaults and only the props, data, or setup needed for a meaningful preview;
+- give each other story one state, prop, or interaction to demonstrate. Render the component on its own when it can show the scenario, and let Storybook derive labels from export names;
+- use custom renders outside `DocsPreview` only when necessary.
 
 Use the installed Storybook types. A story request does not authorize a production API change merely for the story.

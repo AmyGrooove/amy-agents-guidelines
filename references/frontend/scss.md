@@ -17,7 +17,8 @@
 - Literal colors appear only in the token-definition layer. `transparent`, `currentColor`, `inherit`, and values derived from approved tokens with `color-mix` or an approved Sass function are allowed elsewhere.
 - Prefer pixel values divisible by four. Exempt 1px/2px borders, outlines, separators, optical adjustments; typography and line-height; fluid/intrinsic values; aspect ratios; transforms; runtime custom-property values; breakpoints; and installed-primitive requirements. Other exceptions require a concrete design or runtime reason.
 - Allowed units are semantic unitless values; `px`; `%`, `rem`, `em`, `ch`; `vw`, `vh`, `dvh`, `svh`, `lvh`; `fr`; `deg`; `ms`, `s`. Prefer `rem` for root-scalable typography, `em` for intentionally element-relative sizing, and `ms` for ordinary sub-second motion.
-- Do not use `!important` by default. A narrowly scoped selector and property may use it only for justified integration with a third-party style or component after available configuration, styling APIs, and ordinary cascade are insufficient. Report the justification in the result; do not add a code comment unless requested. Do not use it for an ordinary specificity problem. Do not restate browser defaults.
+- Do not use `!important` by default. A narrowly scoped selector and property may use it only for justified integration with a third-party style or component after available configuration, styling APIs, and ordinary cascade are insufficient. Report the justification in the result; do not add a code comment unless requested. Do not use it for an ordinary specificity problem.
+- Omit declarations already covered by browser defaults. Before adding a component reset or removing an apparently redundant declaration, check browser defaults, the active reset, the resulting cascade, and related declarations emitted by mixins. Preserve intentional resets and state overrides.
 - Prefer pseudo-elements for decoration and flexbox when it is the correct layout model.
 - Prefer one-word class names, otherwise camelCase. Modifiers use underscore style such as `.root_disabled` or `&_disabled` with ampersand nesting.
 - Define each class's base styles at top level. Root state modifiers and descendant overrides scoped to those states may be nested; do not introduce a descendant's base styles only inside a parent selector. Keep meaningful selector nesting to at most three levels; control directives and media wrappers do not count.
@@ -28,6 +29,8 @@
 Keep viewport breakpoints in one Sass map and expose named shared responsive mixins. CSS custom properties may mirror values at runtime but cannot be media-query conditions. Prefer mobile-first `min-width`; preserve a coherent existing direction, or use `max-width` for a genuinely desktop-first design or bounded override. Raw media queries are allowed for non-viewport features or a one-off condition outside the shared set.
 
 Prefer supported modern CSS. Use `:has` and `:focus-within` when they reduce component logic safely. Existing browser requirements win; critical interaction or layout needs a fallback, while non-critical newer behavior may progressively enhance.
+
+When changing focus styles or overflow around focusable elements, check that scroll containers leave room for the focus outline on all four sides.
 
 Provide reduced-motion behavior for non-essential or automatic animation, including equivalent runtime checks for JavaScript motion.
 

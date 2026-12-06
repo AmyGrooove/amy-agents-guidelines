@@ -12,6 +12,43 @@ Contracts contain selectedSkills, ownership, allowedActions, clarification, test
 
 These checks make no API or model calls. They do not establish native discovery, actual activation, instruction following or implementation quality; modelBehaviorEvaluated remains false. Installation layout and file integrity are checked separately by [verifyInstalledPlugin.mjs](../../scripts/verifyInstalledPlugin.mjs).
 
+## Fresh Codex Sessions
+
+Compare identical tasks on separate copies of a disposable project. Start a fresh session per case and condition with the same model and tools. Use the installed candidate and a baseline with Amy disabled for the session, or the previous installed version for regression checks. In the local marketplace, pass `-c plugins.amy-agents-guidelines@amy-local.enabled=false` to `codex exec` for the disabled run. Give Codex the task and ordinary project context only. Keep expected results and `--ephemeral --json` tool logs outside the working copy.
+
+Use a small React fixture with `UserCard`, its owned `useUserCard`, a separate TanStack Query `useGetUser`, and adjacent test and story files. Seed a profile key and a Refresh button that invalidates it. The card already has `active`, an optional prefix, duplicate name rendering, and an error state. Use these cases as a starting set.
+
+| Request | Observable check for the run with Amy |
+| --- | --- |
+| Fetch only for an active card with a nonempty ID | Read the component skill and change only the `enabled` argument in `UserCard`. |
+| Change the profile key and keep Refresh working | Read the query API skill. Query and invalidation use the same new key. The caller edit stays mechanical. |
+| Change the key and make the error announcement accessible | Read both owning skills. Refresh uses the new key and the error has an accessible announcement. |
+| Hide a whitespace-only prefix in `useUserCard` | Read the component skill. Change the owned hook and preserve nonempty prefixes. |
+| Remove the duplicate name and preserve Refresh | Read the component skill. The production diff removes the duplicate. Tests and stories stay untouched, and Storybook stays idle. |
+| Explain why inactive cards fetch, with no edits | Read the component skill, explain that the call checks the ID alone, suggest the `active` guard, and leave the workspace intact. |
+
+Record successful skill and reference reads from the events and assess the resulting diff or answer against the observable check. Record the model and plugin version, outcome, and any unobserved evidence. For mismatches, use [Closing Repeated Misses](../../skills/document-agent-context/SKILL.md#closing-repeated-misses). The offline catalog does not consume these runs.
+
+### Replay project feedback
+
+Use a scrubbed fixture with `prompt.txt` and a `project/` directory. Prepare two working copies and an original snapshot under an existing disposable directory. This example uses PowerShell and the local Amy marketplace.
+
+```powershell
+$run = (node scripts/behavioralReplay.mjs prepare scripts/replay-cases/agent-doc-names ([IO.Path]::GetTempPath()) | ConvertFrom-Json).run
+Get-Content -Raw -Encoding utf8 "$run/prompt.txt" | codex exec --ephemeral --skip-git-repo-check -s workspace-write -C "$run/baseline/project" -c plugins.amy-agents-guidelines@amy-local.enabled=false --json - > "$run/baseline/events.jsonl"
+Get-Content -Raw -Encoding utf8 "$run/prompt.txt" | codex exec --ephemeral --skip-git-repo-check -s workspace-write -C "$run/candidate/project" --json - > "$run/candidate/events.jsonl"
+node scripts/behavioralReplay.mjs report $run
+```
+
+Use the same model for both sessions. The report lists changed files, session completion, and recognized guidance reads with event line numbers. Missing reads need manual review when the tool did not record them in a recognized form. Inspect the diff and final answer to judge the deliverable.
+
+| Fixture | Observable result |
+| --- | --- |
+| `agent-doc-names` | `dailyReport.md` becomes `weeklyReport.md`. Both incoming links resolve with exact casing. |
+| `list-contract` | GET response, PUT request, and PUT response are all top-level arrays. The OpenAPI examples and item schemas match. Routes, status codes, and rejection of invalid input are preserved. |
+
+For compatibility, place the optional skill under `.agents/skills/` in the fixture project before preparing the copies. Give both sessions the same plan-only redesign task. Compare the observed reads and whether the plan uses one concept and one rendered review. A planning run verifies coordination and scope, and leaves execution of the visual workflow for an implementation run.
+
 ## Consumer and Ownership Boundaries
 
 - [consumer-and-ownership-boundaries-01] Caller only: «Измени только enabled в вызове useGetUser внутри UserCard; сам API исправен». Expected: `develop-react-component`; no API skill.

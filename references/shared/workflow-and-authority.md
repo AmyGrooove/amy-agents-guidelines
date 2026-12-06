@@ -35,6 +35,8 @@ Reuse loaded guidance; read missing applicable instructions or recover after con
 
 Discover skills natively by outcome/ownership. `route-project-changes`/`codify-rule` are explicit-only; feedback/repetition never suffices for codification. Mechanical consumer adaptations stay with the owner; add a skill for changed behavior/structure/contract of its artifact. Without a matching skill, use project guidance/this workflow. No Amy activation announcement/route report.
 
+For `UserCard`, changing the `enabled` argument at the `useGetUser` call is component work. Changing the query key and matching `Refresh` invalidation is query API work. Also changing the error message or its accessibility adds component work.
+
 ### Context Acquisition
 
 Start with requested behavior, affected production code, owning contract; search symbols/paths before reading relevant sections. Expand for affected boundaries/material uncertainty; stop with sufficient implementation/verification evidence. Establish affected ownership, layer direction, public-entrypoint, validation, security, lifecycle, error contracts before edits; investigate unknown impact.

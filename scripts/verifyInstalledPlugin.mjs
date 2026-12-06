@@ -36,11 +36,11 @@ function visitFiles(directory, visit) {
 }
 
 export function snapshot(directory) {
-  const files = {};
+  const files = [];
   visitFiles(directory, (path, name) => {
-    files[name.replaceAll('\\', '/')] = createHash('sha256').update(readFileSync(path)).digest('hex');
+    files.push([name.replaceAll('\\', '/'), createHash('sha256').update(readFileSync(path)).digest('hex')]);
   });
-  return files;
+  return Object.fromEntries(files);
 }
 
 export function verifyInstallation(source, installed) {

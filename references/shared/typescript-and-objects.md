@@ -5,7 +5,8 @@
 - Decompose by responsibility, ownership, reuse, and dependency direction; size is only a signal.
 - Prefer `const`. Use local `let` only when reassignment makes an algorithm simpler and clearer than `reduce`, recursion, or a mutable helper object. Do not introduce unjustified shared mutable state.
 - Do not use IIFEs, `any`, non-null assertions, or unjustified type assertions.
-- Use arrow functions, braces for all control structures, and blank lines between logical blocks.
+- Use arrow functions and braces for all control structures.
+- Separate distinct steps in a function, method, or callback with one blank line. Keep related variable declarations and statements for the same step together. Start a new block when moving from setup to validation, computation, side effects, or returning the result.
 - Use `unknown` for genuinely unknown values. Default to `undefined` for omitted or unavailable values; use `null` only as an intentional supported contract value. Do not silently convert them at a boundary.
 - Use `satisfies` when it validates without widening.
 - Named or substantial functions use an explicit `return`; short expression callbacks may return implicitly.
@@ -26,10 +27,12 @@ Share types or helpers for a common meaning, invariant, or behavior. Compare con
 - Use `type` for unions and shapes unsuitable for interfaces, named `TName`; union names are singular.
 - Constants use `SCREAMING_SNAKE_CASE`, normally one per file.
 - Prefer named exports with separate `export` and `export type` statements. Avoid defaults and star exports except framework-required defaults.
-- Predicate functions normally start with `checkIs`; reuse concise existing guards such as `isNil`, `isString`, or `isObject`.
+- Predicate functions normally start with `checkIs`. Reuse existing public guards when their semantics fit. Check whether a nil guard covers both `null` and `undefined` and whether an empty-string guard treats whitespace as empty.
 - Choose names that identify the domain concept at the call site. Qualify ambiguous names when nearby values represent different concepts. Boolean names use `is`, `has`, `can`, or `should` and make the effect of `true` clear. Preserve external field names required by a contract.
 - Internal handlers use `handle<Name>` and public callback props use `on<Name>`.
 - More than two authored semantic parameters become one `I<Name>Props` object. Framework/library callbacks and `AbortSignal` are exceptions.
+- Give authored object parameters a name in the signature and destructure inside the body, even when using one property.
+- Keep named groups from registries and returned objects intact at call sites. Access members through their group, such as `keyboard.handleTriggerKeyDown`.
 
 ## Files and Object Shape
 

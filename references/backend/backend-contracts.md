@@ -4,6 +4,8 @@ For new or changed optional request fields, specify the effect of omission and a
 
 Return a successful response DTO directly, without a universal `data` wrapper. A paginated endpoint uses an explicit response DTO whose pagination fields belong to that endpoint contract.
 
+For a new request or successful response whose entire JSON value is a list, use a top-level array unless the agreed contract specifies another shape. For each affected direction, verify that runtime input validation or serialization, OpenAPI array and item schemas, and examples describe the same payload. For established endpoints, change the payload shape only within the authorized contract change.
+
 Return failures as:
 
 ```json

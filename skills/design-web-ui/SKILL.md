@@ -9,30 +9,37 @@ description: Use when a web page or component needs original visual design, a re
 
 Read [workflow and authority](../../references/shared/workflow-and-authority.md). Use this skill for visual decisions. For implementation, apply the owning skill such as [React component](../develop-react-component/SKILL.md) for JSX and owned styles or [shared SCSS](../author-scss/SKILL.md) for shared style resources. Match the deliverable to the request. A visual critique identifies fixes without editing source. An implementation request carries the design through to working UI.
 
-Start with representative content, the primary user task, and the surface where the work will appear. Inspect the supplied design or nearest relevant screen, available primitives and tokens, and the actual container. For a component, judge it next to its neighbors and with its longest plausible content. For a redesign, view the current render when available and identify the biggest composition problem before editing. Treat supplied references and project design contracts as constraints.
+Start with the audience, primary task, and representative content. Inspect the supplied design or nearest relevant screen, available primitives and tokens, and the actual container. Judge components next to their neighbors. For a redesign, inspect the current render when available and identify the highest-impact problem before editing. Follow supplied references and project design contracts.
+
+When a separate workflow such as Frontend App Builder already covers the concept or rendered verification, use the same design brief, concept, and verification pass. Apply the criteria below to that work and reuse the owning implementation skill for code changes. Keep any concept generation and preview within the user's requested scope.
 
 ## Choose the Composition
 
-- Decide what users should notice first, what they need next, and what can recede. Give the primary content or action the strongest visual weight in its region. Reduce competing weight before enlarging the primary element.
-- Lay out real content before styling individual boxes. Give the main task the width it needs. Keep useful alignment edges and a readable text measure. Use denser layouts where users compare many items and more space where they read, decide, or discover.
-- For product screens, build around the working area. Put related controls next to the content they affect. Use rows, sections, and shared surfaces when items are meant to be scanned together. For marketing pages, let the message, product image, or demonstration set the first screen's composition and carry a consistent rhythm through later sections.
-- When the direction is genuinely open, sketch alternative arrangements with the same content. Compare focal point, proportions, density, and narrow-screen reading order. Choose the arrangement that best serves the task and brand. Use a lightweight wireframe or visual reference when it helps resolve a material choice.
+- Lay out representative content before styling its containers. Decide what users should notice first, what they need next, and what can recede. Give the main task the width it needs and reduce competing visual weight before enlarging the focal point.
+- For product screens, compose around the working area. Keep controls near what they affect. Use aligned rows or a shared surface for items users scan and compare. Use cards when items need independent grouping. For marketing pages, establish the offer and the next step early. Let the message, product image, or demonstration lead, and vary later sections according to what each needs to communicate.
+- In a queue, table, or working list, start by highlighting the priority item and its action in place. Give it a separate summary when that materially improves access. Check what that summary pushes out of the first viewport on the narrow layout and keep repeated actions only where they save a step.
+- For a new surface or substantial redesign, choose one distinctive move grounded in the content, audience, or brand. It can be a comparison layout, typography, or imagery specific to the subject. When two arrangements serve the brief differently, compare them with the same content by focal point, proportions, density, and narrow-screen reading order.
+- Remove template elements that serve no purpose, such as a hero label repeating the headline, badges with no information, or identical card grids for unrelated sections. When a screen feels generic, revisit the content and layout before adding effects. Keep copy specific and support claims with material provided by the project or brief.
 
 ## Give the Interface a Visual System
 
-- Use more separation between groups than within them. Set gutters and insets from a consistent scale. Align related text by baseline and align repeated actions and values across rows. Place labels close to what they describe.
-- Give each text role a consistent size, weight, line height, and contrast. Use weight and tone to distinguish nearby levels without inflating the type scale. Keep secondary text legible. Check wraps with actual copy.
-- Reuse project tokens and primitives where they fit. Define only the missing visual roles and keep related controls consistent in dimensions, radii, and state treatment. Use spacing, a divider, or a surface change to establish boundaries. Add depth where it conveys a meaningful layer.
-- Put character into a deliberate choice of composition, typography, imagery, or color. Every image should explain, demonstrate, or set a relevant tone. Use cards for independently meaningful units and badges for information users need to notice. Remove borders, wrappers, filler copy, and effects that compete with the content.
-- Recompose for narrow screens. Keep the primary content and actions in a sensible reading order. Reconsider column spans, table behavior, text wraps, and image crops. Preserve readable text and usable controls. Account for relevant empty, loading, error, and focus states without destabilizing the layout.
+- Reuse project tokens and primitives where they fit. Define missing visual roles as needed. Keep gutters, insets, control dimensions, and states consistent. Use more space between groups than within them, keep labels close to what they describe, and align values that users compare. Add dividers or depth where they clarify boundaries or layers.
+- Use size, weight, line height, and contrast to make the reading order clear. Set a readable line length and check the actual copy. Give accent colors clear roles and pair state colors with a text, icon, or shape cue. Give imagery a purpose and keep its subject visible after responsive cropping. Use motion for feedback or orientation, with a reduced-motion treatment where applicable.
+- Recompose around the task as available space changes. Check where columns, dense data, text, and controls stop fitting. Preserve meaningful reading order and access to primary actions.
+
+## Design Component States
+
+Before styling a new or substantially changed interactive component, identify its reachable states and the next action each state needs. Use neighboring controls and project tokens to match density, labels, and emphasis. Plan how the content, feedback, and actions will fit in each relevant state, including in the narrowest supported container.
+
+Keep the surroundings and frequently used controls stable when the state changes. Give pending work, an empty result, and a failure distinct treatments when the user needs a different next step. Put recoverable feedback by the affected control and make the recovery action visible.
 
 ## Critique the Render
 
-Inspect the rendered page or component in context at relevant wide and narrow sizes when a preview is available. Scan the whole surface for the first point of attention and the reading order. Inspect local alignment, wraps, contrast, controls, and the densest relevant content or state. Compare with the supplied reference when applicable.
+Use the project preview or an existing authorized run command when practical. Inspect the whole surface for the focal point and reading order, then inspect alignment, wraps, contrast, and controls. Compare against a supplied reference at comparable dimensions where practical.
 
-Use the symptom to locate the cause. Equal emphasis across unrelated sections points to hierarchy. Labels that could belong to either field point to grouping. Repeated heavy outlines point to redundant surfaces. A scattered wide view or cramped narrow view points to column proportions and reading order.
+Check wide and narrow layouts in the real container and around affected layout transitions. Compare ordinary content with a realistic combination that stresses the component, such as a long translated label and an error in a narrow sidebar. Check for clipping, overflow, and displaced actions. For affected interactive UI, use the keyboard to check task order and visible, unobscured focus. Check affected text and control contrast when color or its background changes.
 
-State each material issue as a location, an observed problem, and a concrete correction. In implementation work, fix the highest-impact in-scope issues and inspect the new render. If preview is unavailable, state the visual verification limit.
+Lead with the issues that block or slow the primary task. State the affected area, observed condition, user impact, and concrete correction. In implementation work, fix material in-scope issues and recheck the rendered result. Report what was verified and any material limits of static review or unavailable preview.
 
 ## Sources
 
@@ -40,3 +47,4 @@ State each material issue as a location, an observed problem, and a concrete cor
 - [Anthropic Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design), [Taste Skill](https://github.com/Leonxlnx/taste-skill), and [UI Design Handbook](https://github.com/Spikesix/32-ui-design-styles) for visual direction and composition.
 - [Impeccable](https://github.com/pbakaus/impeccable) and [OpenAI Frontend App Builder](https://github.com/openai/plugins/tree/main/plugins/build-web-apps/skills/frontend-app-builder) for critique and rendered verification.
 - [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) for the selection of visual roles and scales.
+- [Better Layout](https://github.com/jakubkrehel/skills/tree/main/skills/better-layout), [UI Verification](https://github.com/mblode/agent-skills/blob/main/skills/ui-verification/SKILL.md), and [Vercel Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) for responsive stress cases and interaction checks.
