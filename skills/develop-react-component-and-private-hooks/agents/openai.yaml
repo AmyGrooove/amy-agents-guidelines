@@ -1,0 +1,3 @@
+interface:
+  display_name: "React Components and Private Hooks"
+  short_description: "React components, their private hooks and query call options"

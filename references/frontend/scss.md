@@ -13,6 +13,7 @@
 ## Selectors and Values
 
 - `.root` styles the top DOM element. Put component-wide variants in root modifiers. Pass the variant state from the hook and define its layout, icon sizes, typography, and descendant overrides in the modifier.
+- When several dimensions vary together, group them by size in a Sass map and generate the modifiers from it. Check all affected elements at each size.
 - Prefer existing custom properties, variables, mixins, and tokens. An explicit request for a new color or token authorizes that addition. Ask only when a material palette decision falls outside the request or cannot be resolved from the project design.
 - Literal colors appear only in the token-definition layer. `transparent`, `currentColor`, `inherit`, and values derived from approved tokens with `color-mix` or an approved Sass function are allowed elsewhere.
 - Prefer pixel values divisible by four. Exempt 1px/2px borders, outlines, separators, optical adjustments; typography and line-height; fluid/intrinsic values; aspect ratios; transforms; runtime custom-property values; breakpoints; and installed-primitive requirements. Other exceptions require a concrete design or runtime reason.
@@ -22,7 +23,8 @@
 - Prefer pseudo-elements for decoration and flexbox when it is the correct layout model. Prefer `gap` for uniform spacing between siblings when it preserves the layout.
 - Prefer one-word class names, otherwise camelCase. Use underscore modifiers such as `&_disabled`. Nest component-owned state modifiers, native states such as `&:focus-visible`, and pseudo-elements under the element's class. Keep native states in their owning class blocks when declarations match. Check compiled selectors and cascade after changing state selectors.
 - Preserve the public state attributes exposed by installed UI primitives and use them for primitive-owned states.
-- Define each class's base styles at top level. Keep meaningful selector nesting to at most three levels; control directives and media wrappers do not count.
+- Define each class's base styles at top level. In SCSS Modules, give distinct elements separate rules. Keep related declarations and mixin calls together without blank lines.
+- For local overrides that need more specificity, prefer nesting under an existing parent over repeating the target class. Check compiled specificity against the overridden rule. Keep meaningful selector nesting to at most three levels; control directives and media wrappers do not count.
 - In affected SCSS Modules, remove empty class rules and their unused JSX class references.
 - Prefer logical properties unless a physical side or axis is intentional.
 

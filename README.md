@@ -34,6 +34,8 @@ codex plugin add amy-agents-guidelines --marketplace marketplace-name
 
 ## Использование
 
+Для компонентов и приватных хуков используется `develop-react-component-and-private-hooks`, для самостоятельных хуков — `develop-standalone-react-hook`, для запрошенной работы с тестами — `author-explicitly-requested-test-files`. Прежние имена `develop-react-component`, `develop-react-hook` и `author-typescript-test` сохранены для прямого вызова.
+
 После установки описывайте задачу обычным языком:
 
 > Создай React-компонент по стандартам проекта.
@@ -67,15 +69,17 @@ node --test scripts/__tests__/*.test.mjs
 git diff --check
 ```
 
-`verifyPlugin.mjs` проверяет manifest, ограничения Agent Skills, поддерживаемый YAML/frontmatter, explicit-only policy, ресурсы, пути и локальные Markdown-ссылки. Внешние ссылки не загружаются; symlinks/junctions отклоняются. Поддерживаются строки, literal/folded blocks и вложенная строковая metadata; неподдерживаемый YAML явно отклоняется. Ограничения формата сверены со [спецификацией Agent Skills](https://agentskills.io/specification), manifest — со [схемой Agent Plugins 1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json).
+`verifyPlugin.mjs` проверяет manifest, ограничения Agent Skills, поддерживаемый YAML/frontmatter, explicit-only policy, ресурсы, пути и локальные Markdown-ссылки. Внешние ссылки не загружаются. Symlinks и junctions отклоняются. Поддерживаются строки, literal/folded blocks и вложенная строковая metadata. Неподдерживаемый YAML явно отклоняется. Ограничения формата сверены со [спецификацией Agent Skills](https://agentskills.io/specification), manifest — со [схемой Agent Plugins 1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json).
+
+В корне, `skills/`, `references/` и `scripts/` проверяются ссылки вида `#раздел` и `file.md#раздел`, включая ссылки через определения. Валидатор распознаёт заголовки с `#` или подчёркиванием, суффиксы повторов `-1`, `-2` и HTML-якоря `<a id="…">` и `<a name="…">`. При ошибке он показывает исходный файл и ссылку.
 
 CLI дополнительно вызывает `skills-ref validate` для каждого skill, если валидатор установлен отдельно и доступен в PATH. Его отсутствие явно выводится как `skipped`; зависимости автоматически не устанавливаются. Команда `node scripts/verifyPlugin.mjs . --skills-ref` требует эту проверку: отсутствие валидатора или ошибка дают ненулевой exit code. Собственные semantic/security проверки сохраняются независимо от внешнего валидатора.
 
-`evaluateRouting.mjs check` проверяет 243 offline-сценария, структурированные expectations, хеши исходных строк и границы skills. Unit-тесты проверяют локальные инструменты и правила. Синтетические решения не подтверждают реальную активацию skills, чтение инструкций или качество реализации (`modelBehaviorEvaluated: false`). API-зависимые команды evaluator удалены.
+`evaluateRouting.mjs check` проверяет 253 offline-сценария, структурированные expectations, хеши исходных строк и границы skills. Unit-тесты проверяют локальные инструменты и правила. Синтетические решения не подтверждают реальную активацию skills, чтение инструкций или качество реализации (`modelBehaviorEvaluated: false`). API-зависимые команды evaluator удалены.
 
-Поведение Codex можно сравнить в [свежих сессиях с плагином и без него](references/shared/routing-evaluation.md#fresh-codex-sessions). `behavioralReplay.mjs` готовит одинаковые рабочие копии и сводит изменения файлов и наблюдаемые чтения из журналов.
+Поведение Codex можно сравнить в [свежих сессиях с плагином и без него](references/shared/routing-evaluation.md#fresh-codex-sessions). Для React, TanStack Query, NestJS и Mongoose подготовлены [задачи и критерии оценки](scripts/replay-cases/README.md). `behavioralReplay.mjs` готовит одинаковые рабочие копии и сводит изменения файлов, наблюдаемые чтения и доступную статистику токенов за один ход. Суммарный ввод включает повторную передачу контекста.
 
-`verifyInstalledPlugin.mjs` без аргументов создаёт временную копию layout, проверяет manifest, все 17 skills, references, ссылки и побайтовую целостность файлов через SHA-256, затем удаляет копию. Для проверки фактической установки: `node scripts/verifyInstalledPlugin.mjs /path/to/installed/plugin`. Необязательный второй аргумент задаёт source checkout. Сравниваются все файлы, кроме Git-метаданных; дополнительные, отсутствующие и изменённые файлы дают ошибку. Это локальная проверка структуры, а не имитация установки или активации через Codex.
+`verifyInstalledPlugin.mjs` без аргументов создаёт временную копию layout, проверяет manifest, все 20 skills, references, ссылки и побайтовую целостность файлов через SHA-256, затем удаляет копию. Для проверки фактической установки: `node scripts/verifyInstalledPlugin.mjs /path/to/installed/plugin`. Необязательный второй аргумент задаёт source checkout. Сравниваются все файлы, кроме Git-метаданных; дополнительные, отсутствующие и изменённые файлы дают ошибку. Это локальная проверка структуры, а не имитация установки или активации через Codex.
 
 ## Обновление и сопровождение
 

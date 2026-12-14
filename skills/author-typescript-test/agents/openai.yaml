@@ -1,0 +1,5 @@
+interface:
+  display_name: "TypeScript Test (legacy)"
+  short_description: "Compatibility entry for author-typescript-test"
+policy:
+  allow_implicit_invocation: false

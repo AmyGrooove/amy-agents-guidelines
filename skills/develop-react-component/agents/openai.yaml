@@ -1,0 +1,5 @@
+interface:
+  display_name: "React Component (legacy)"
+  short_description: "Compatibility entry for develop-react-component"
+policy:
+  allow_implicit_invocation: false

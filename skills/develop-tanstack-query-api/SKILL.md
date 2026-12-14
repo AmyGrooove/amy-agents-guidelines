@@ -1,6 +1,6 @@
 ---
 name: develop-tanstack-query-api
-description: Use when working on TanStack Query API hooks and their owned raw requests, query keys, and types, including matching caller or invalidation updates. Excludes standalone fetch utilities, backend endpoints, and caller-only component changes.
+description: Use when creating, changing or reviewing TanStack Query hooks, requests, types or cache keys. Includes matching invalidations and caller adaptations. Skip when only passing options like enabled in a component, standalone fetch or backend work.
 ---
 
 # Develop TanStack Query API

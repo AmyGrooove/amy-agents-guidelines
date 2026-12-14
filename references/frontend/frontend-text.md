@@ -4,7 +4,7 @@ Write text used only inside code, including test and Storybook descriptions, in 
 
 When a project already supports localization, use its existing catalogs and text accessors for the owning layer. Use their typed parameters for interpolated messages and verify changes in every supported locale.
 
-When a component's owned hook reads a catalog, return it as `text` and access its keys where they are used, such as `text.navigation.home` in JSX. Omit variables that only alias a catalog entry or branch.
+Bind the full catalog as `text` in hooks, components, stories, and functions outside React. Access full paths such as `text.navigation.home` at each use. Do not destructure or alias branches or entries. When a component needs its owned hook's catalog, return `text` from the hook.
 
 Render visible component text with the project's shared typography component when available and preserve its defaults. Set component-specific typography in the SCSS Module using the project's typography mixin where available. Use typography props when the stylesheet cannot express the override.
 

@@ -9,7 +9,7 @@ description: Use when working on explicitly requested Storybook stories, scenari
 
 Create, change, or review an explicitly requested Storybook story artifact. An accepted offer to inspect and update existing files supplies this authorization.
 
-Activate for a direct semantic request to add, repair, update, or review a story, scenario, args, argTypes, or Storybook component documentation. Do not activate for ordinary component changes, generic visual checking, or possible story impact without confirmation. Automatic discovery is allowed, but the story artifact must be explicit.
+Activate for requested work on a story, scenario, args, argTypes or Storybook component documentation. Skip component-only changes, generic visual checks and running Storybook alone.
 
 ## Context and References
 

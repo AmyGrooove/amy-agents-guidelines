@@ -7,7 +7,7 @@ description: Use when a web page or component needs original visual design, a re
 
 ## Context and Scope
 
-Read [workflow and authority](../../references/shared/workflow-and-authority.md). Use this skill for visual decisions. For implementation, apply the owning skill such as [React component](../develop-react-component/SKILL.md) for JSX and owned styles or [shared SCSS](../author-scss/SKILL.md) for shared style resources. Match the deliverable to the request. A visual critique identifies fixes without editing source. An implementation request carries the design through to working UI.
+Read [workflow and authority](../../references/shared/workflow-and-authority.md). Use this skill for visual decisions. For implementation, apply the owning skill such as [React component](../develop-react-component-and-private-hooks/SKILL.md) for JSX and owned styles or [shared SCSS](../author-scss/SKILL.md) for shared style resources. Match the deliverable to the request. A visual critique identifies fixes without editing source. An implementation request carries the design through to working UI.
 
 Start with the audience, primary task, and representative content. Inspect the supplied design or nearest relevant screen, available primitives and tokens, and the actual container. Judge components next to their neighbors. For a redesign, inspect the current render when available and identify the highest-impact problem before editing. Follow supplied references and project design contracts.
 

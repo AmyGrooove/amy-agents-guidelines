@@ -16,6 +16,10 @@
 
 ## Implementation Simplicity
 
+Remove aliases that only repeat a value. Inline trivial single-use expressions when evaluation order and readability are preserved. Keep meaningful intermediate results and variables required by the owning artifact, including values exposed by a component hook.
+
+Prefer a lookup for fixed mappings and an ordered threshold table for scales over reassignment or nested ternaries. Check missing inputs and values at and on both sides of each threshold.
+
 Validate untrusted input at its owning boundary. Repeat a check, normalization, conversion, or fallback only when a distinct trust boundary or supported contract requires it. Preserve checks needed at runtime; a TypeScript type alone does not validate external data. Keep supported absence and error behavior explicit rather than replacing failures with invented defaults.
 
 Share types or helpers for a common meaning, invariant, or behavior. Compare contracts before unifying similar shapes. Extract a helper, factory, or intermediate type when it puts a real responsibility in one place or makes the caller clearer. The call site should show what the abstraction does without requiring the reader to follow an extra layer.
@@ -28,7 +32,7 @@ Share types or helpers for a common meaning, invariant, or behavior. Compare con
 - Constants use `SCREAMING_SNAKE_CASE`, normally one per file.
 - Prefer named exports with separate `export` and `export type` statements. Avoid defaults and star exports except framework-required defaults.
 - Predicate functions normally start with `checkIs`. Reuse existing public guards when their semantics fit. Check whether a nil guard covers both `null` and `undefined` and whether an empty-string guard treats whitespace as empty.
-- Choose names that identify the domain concept at the call site. Qualify ambiguous names when nearby values represent different concepts. Boolean names use `is`, `has`, `can`, or `should` and make the effect of `true` clear. Preserve external field names required by a contract.
+- Choose names that identify the domain concept at the call site. Qualify ambiguous names when nearby values represent different concepts. Boolean names use `is`, `has`, `can`, or `should` and make the effect of `true` clear. Prefer `is` for local state and flags unless another prefix is more precise. Preserve external field names required by a contract.
 - Internal handlers use `handle<Name>` and public callback props use `on<Name>`.
 - More than two authored semantic parameters become one `I<Name>Props` object. Framework/library callbacks and `AbortSignal` are exceptions.
 - Give authored object parameters a name in the signature and destructure inside the body, even when using one property.

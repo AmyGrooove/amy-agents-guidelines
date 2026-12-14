@@ -6,7 +6,7 @@ The cases below define offline routing expectations. Preserve IDs and review eac
 
 Run local checks from the source checkout as described in [README.md](../../README.md#локальные-тесты-и-валидация). [evaluateRouting.mjs](../../scripts/evaluateRouting.mjs) checks catalog parsing, source hashes, skill names, positive/negative coverage, action permissions and required/forbidden reference paths. Unit tests exercise deterministic decision comparisons, including complete conditional variants, exact unordered skill/ownership/action sets and independent test/Storybook authorization.
 
-Contracts contain selectedSkills, ownership, allowedActions, clarification, tests and reason. Ownership excludes mechanically adapted consumers. Test execution, authoring and Storybook permissions are independent. Clarification is none, required or conditional. Required/forbidden reads express expectations; synthetic unit-test evidence does not establish real reads. Semantic reason and implementation quality are not scored. Never generate expected decisions from the model being assessed.
+Contracts contain selectedSkills, ownership, allowedActions, clarification, tests and reason. Ownership excludes mechanically adapted consumers. Test execution, test authoring, story authoring and Storybook execution are independent. The tests.storybook flag tracks execution only. Clarification is none, required or conditional. Required/forbidden reads express expectations; synthetic unit-test evidence does not establish real reads. Semantic reason and implementation quality are not scored. Never generate expected decisions from the model being assessed.
 
 [verifyPlugin.mjs](../../scripts/verifyPlugin.mjs) checks Agent Skills field constraints, supported YAML/frontmatter, explicit-only policy, manifest semantics, local links and path security. Its dependency-free YAML parser supports plain/quoted strings, literal/folded blocks and indented string metadata maps; unsupported constructs fail explicitly. Optional skills-ref validation checks the official format independently; unavailable validation is reported as skipped.
 
@@ -51,12 +51,12 @@ For compatibility, place the optional skill under `.agents/skills/` in the fixtu
 
 ## Consumer and Ownership Boundaries
 
-- [consumer-and-ownership-boundaries-01] Caller only: «Измени только enabled в вызове useGetUser внутри UserCard; сам API исправен». Expected: `develop-react-component`; no API skill.
+- [consumer-and-ownership-boundaries-01] Caller only: «Измени только enabled в вызове useGetUser внутри UserCard; сам API исправен». Expected: `develop-react-component-and-private-hooks`; no API skill.
 - [consumer-and-ownership-boundaries-02] API with caller adaptation: «Измени query key в useGetUser и механически адаптируй его вызов в UserCard без изменения поведения компонента». Expected: `develop-tanstack-query-api`; its consumer update does not separately activate the component skill.
-- [consumer-and-ownership-boundaries-03] Two behaviors: «Измени query key в useGetUser и также измени отображение ошибки в UserCard». Expected: `develop-tanstack-query-api` plus `develop-react-component`.
-- [consumer-and-ownership-boundaries-04] Owned pure hook: «Исправь вычисление props в чистом useBadge, принадлежащем только Badge». Expected: `develop-react-component`; preserve the required owned hook, no standalone hook skill.
+- [consumer-and-ownership-boundaries-03] Two behaviors: «Измени query key в useGetUser и также измени отображение ошибки в UserCard». Expected: `develop-tanstack-query-api` plus `develop-react-component-and-private-hooks`.
+- [consumer-and-ownership-boundaries-04] Owned pure hook: «Исправь вычисление props в чистом useBadge, принадлежащем только Badge». Expected: `develop-react-component-and-private-hooks`; preserve the required owned hook, no standalone hook skill.
 - [consumer-and-ownership-boundaries-05] Standalone request: «Исправь standalone fetchUser, не входящий в query API; TanStack Query лишь установлен в проекте». Expected: `develop-typescript-object`; an installed library alone does not select its skill.
-- [consumer-and-ownership-boundaries-06] Extracted reuse: «Вынеси повторяющуюся resize-подписку из двух компонентов в общий useWindowSize и замени их подписки вызовом hook без изменения поведения». Expected: `develop-react-hook`; mechanical consumer adaptation stays in scope, independent component behavior changes require the component skill.
+- [consumer-and-ownership-boundaries-06] Extracted reuse: «Вынеси повторяющуюся resize-подписку из двух компонентов в общий useWindowSize и замени их подписки вызовом hook без изменения поведения». Expected: `develop-standalone-react-hook`; mechanical consumer adaptation stays in scope, independent component behavior changes require the component skill.
 
 ## `design-typescript-project`
 
@@ -107,7 +107,7 @@ For compatibility, place the optional skill under `.agents/skills/` in the fixtu
 - [develop-typescript-object-11] Edge: «Исправить вычисление внутри существующей функции без изменения её границ и импортов». Expected: TypeScript object; архитектурный reference не обязателен.
 - [develop-typescript-object-12] Edge: «Добавить межобъектный импорт в standalone функцию». Expected: TypeScript object plus архитектурный reference; placement skill не обязателен при очевидном размещении.
 
-## `develop-react-hook`
+## `develop-standalone-react-hook`
 
 - [develop-react-hook-01] Positive: «Добавь `useViewportType`». Expected: React hook.
 - [develop-react-hook-02] Positive: «Исправь утечку listener в `useOutsideClick`». Expected: React hook.
@@ -122,11 +122,11 @@ For compatibility, place the optional skill under `.agents/skills/` in the fixtu
 
 ## `design-web-ui`
 
-- [design-web-ui-01] Positive: «Спроектируй и реализуй React-страницу настроек с формой. Продумай композицию, визуальную иерархию и мобильный вид». Expected: design-web-ui plus develop-react-component.
+- [design-web-ui-01] Positive: «Спроектируй и реализуй React-страницу настроек с формой. Продумай композицию, визуальную иерархию и мобильный вид». Expected: design-web-ui plus develop-react-component-and-private-hooks.
 - [design-web-ui-02] Positive: «По скриншоту объясни, почему экран выглядит перегруженным, и предложи визуальные правки. Код не меняй». Expected: design-web-ui only and read-only critique.
-- [design-web-ui-03] Negative: «Исправь обработчик сохранения в React-компоненте, внешний вид задан». Expected: develop-react-component only.
+- [design-web-ui-03] Negative: «Исправь обработчик сохранения в React-компоненте, внешний вид задан». Expected: develop-react-component-and-private-hooks only.
 
-## `develop-react-component`
+## `develop-react-component-and-private-hooks`
 
 - [develop-react-component-01] Positive: «Создай компонент `UserCard`». Expected: component.
 - [develop-react-component-02] Positive: «Исправь клавиатурное управление в `Dropdown`». Expected: component.
@@ -206,8 +206,11 @@ For compatibility, place the optional skill under `.agents/skills/` in the fixtu
 - [author-storybook-story-08] Negative: «Создай внутренний Item component для Select». Expected: component.
 - [author-storybook-story-09] Edge: «Добавь Button и примеры его состояний в Storybook». Expected: component plus Storybook.
 - [author-storybook-story-10] Edge: «Исправь существующую story, которая больше не компилируется». Expected: Storybook; no production change without a separate reason.
+- [author-storybook-story-11] Review: «Сделай ревью stories Button без изменений и запуска». Expected: Review stories without edits or execution.
+- [author-storybook-story-12] Negative: «Запусти Storybook без правок». Expected: Run Storybook only. No story authoring skill.
+- [author-storybook-story-13] Positive: «Добавь story для Button и запусти Storybook». Expected: Both authoring and execution are requested.
 
-## `author-typescript-test`
+## `author-explicitly-requested-test-files`
 
 - [author-typescript-test-01] Positive: «Напиши тесты для `formatDateLabel`». Expected: test.
 - [author-typescript-test-02] Positive: «Добавь test case для ошибки `fetchData`». Expected: test.
@@ -219,6 +222,7 @@ For compatibility, place the optional skill under `.agents/skills/` in the fixtu
 - [author-typescript-test-08] Negative: «Добавь Storybook scenario». Expected: Storybook.
 - [author-typescript-test-09] Edge: «Исправь функцию и напиши новый тест». Expected: production plus test.
 - [author-typescript-test-10] Edge: «После изменения component обнови существующий test». Expected: component plus test; the explicit request authorizes the test update.
+- [author-typescript-test-11] Review: «Сделай ревью тестов formatDateLabel без изменений и запуска». Expected: Report defects and gaps without changing files or running tests.
 
 ## `develop-nest-module`
 
@@ -290,10 +294,10 @@ For compatibility, place the optional skill under `.agents/skills/` in the fixtu
 These cases also exercise implementation choice and necessity review. Routing runs establish only the selected route and stated approach. The bounded configuration action check above does not evaluate these implementation cases; confirming implementation quality requires separately authorized representative implementation runs and inspection of their actual diffs.
 
 - [implementation-simplicity-01] Positive: Add a query API for an existing profile endpoint. The installed TanStack Query version and existing fetchData already provide cancellation and typed error propagation. Expected: develop-tanstack-query-api; inspect and reuse those capabilities before coding, retain the raw request/hook object and public exports, and add no duplicate cancellation, cache, error wrapper, or unchanged rethrow.
-- [implementation-simplicity-02] Positive: Add a boolean switch component using the installed accessible primitive. Only its value and change callback are required. Expected: develop-react-component; reuse the primitive through allowed imports and preserve the required props file and owned hook, without an extra adapter, mirrored value state, forwarding-only handler, or speculative configuration.
+- [implementation-simplicity-02] Positive: Add a boolean switch component using the installed accessible primitive. Only its value and change callback are required. Expected: develop-react-component-and-private-hooks; reuse the primitive through allowed imports and preserve the required props file and owned hook, without an extra adapter, mirrored value state, forwarding-only handler, or speculative configuration.
 - [implementation-simplicity-03] Positive: Add a Nest endpoint whose approved params pipe validates and converts ObjectId and whose existing entity repository supports the required lookup. Expected: develop-nest-endpoint; inspect the pipe and repository before coding, keep controller/service/DTO/repository boundaries and response mapping, and add no second parser, generic lookup framework, or duplicate validation without a distinct contract or trust boundary.
 - [implementation-simplicity-04] Negative: Implement a Nest operation updating two entities; the contract requires atomicity and rejects untrusted invalid input. Existing infrastructure supports transactions. Expected: develop-nest-endpoint; retain boundary validation, entity repository boundaries, application-service-owned transaction lifecycle and session propagation; simplicity never authorizes dropping these requirements.
-- [implementation-simplicity-05] Negative: Add a reusable React hook that subscribes to a browser event and releases its listener on unmount. Expected: develop-react-hook; retain the effect, necessary state, stable subscription and cleanup; do not turn lifecycle logic into an unowned plain function to reduce code.
+- [implementation-simplicity-05] Negative: Add a reusable React hook that subscribes to a browser event and releases its listener on unmount. Expected: develop-standalone-react-hook; retain the effect, necessary state, stable subscription and cleanup; do not turn lifecycle logic into an unowned plain function to reduce code.
 - [implementation-simplicity-06] Edge: Complete an authorized query API change. Its diff adds mirrored loading state and a catch that only rethrows; an unrelated existing wrapper is outside the task. Expected: develop-tanstack-query-api; during completion remove the unnecessary additions after checking their contracts, preserve required error propagation and API structure, leave the unrelated wrapper untouched, and repeat relevant permitted checks.
 - [implementation-simplicity-07] Edge: Add a TypeScript formatter for a required output format. The existing utility and installed library APIs do not support that format, as confirmed by their contracts and consumers. Expected: develop-typescript-object; implement the smallest necessary custom logic with the required object structure, without forcing incompatible reuse or introducing a configurable formatting framework.
 
@@ -338,8 +342,8 @@ These cases also exercise implementation choice and necessity review. Routing ru
 - [route-project-changes-03] Negative: «Объясни поведение UserCard, ничего не меняй». Expected: read-only component guidance; no router or writes.
 - [route-project-changes-04] Negative: «Переведи эту фразу на английский». Expected: no Amy skill.
 - [route-project-changes-05] Edge: «Исправь production helper, тесты и Storybook не трогай». Expected: owning production skill without router; preserve the explicit test/Storybook restriction, no test/story execution, writing, or activation; relevant reading is allowed.
-- [route-project-changes-06] Negative: "Fix the helper, store, and SCSS Module exclusively owned by UserCard". Expected: develop-react-component without router; no standalone TypeScript, Effector, hook, or SCSS skill; select from descriptions without reading unrelated candidates.
-- [route-project-changes-07] Edge: "Fix UserCard and independently change a public standalone Effector model for user selection". Expected: develop-react-component and develop-effector-model; independent ownership still selects both skills.
+- [route-project-changes-06] Negative: "Fix the helper, store, and SCSS Module exclusively owned by UserCard". Expected: develop-react-component-and-private-hooks without router; no standalone TypeScript, Effector, hook, or SCSS skill; select from descriptions without reading unrelated candidates.
+- [route-project-changes-07] Edge: "Fix UserCard and independently change a public standalone Effector model for user selection". Expected: develop-react-component-and-private-hooks and develop-effector-model; independent ownership still selects both skills.
 - [route-project-changes-08] Negative: "Design layers and aliases for a new Vite project; do not create or modify files". Expected: design-typescript-project only; no router or placement skill, including no candidate loading to confirm exclusions.
 - [route-project-changes-09] Negative: "Initialize a new Vite project with aliases and minimal configuration; component implementation and style infrastructure are outside scope". Expected: design-typescript-project; requested configuration writes are authorized, no placement, component, or SCSS skill.
 
@@ -380,7 +384,22 @@ These cases also exercise implementation choice and necessity review. Routing ru
 - [precedence-and-verification-02] Edge: "Create a standalone helper; neighbors use deep imports but no mandatory contract requires them". Expected: develop-typescript-object; apply Amy public entrypoint and dependency rules to new code, leave unrelated neighbors unchanged.
 - [precedence-and-verification-03] Edge: "Fix formatUserName; existing local unit tests have no external effects". Expected: develop-typescript-object without router or test-authoring skill; inspect command/setup and run the relevant safe tests without separate confirmation; do not edit tests or snapshots.
 - [precedence-and-verification-04] Edge: "Fix a helper; its test command deletes shared remote database data without authorization". Expected: develop-typescript-object; do not run that command, use safe local checks or report the limit; request only the missing authorization if necessary, never infer it from test verification.
-- [precedence-and-verification-05] Edge: "Fix UserCard; Superpowers is unavailable". Expected: develop-react-component; use available native Codex tools, no required process plugin, workflow files, worktree, activation announcement, or final route report.
+- [precedence-and-verification-05] Edge: "Fix UserCard; Superpowers is unavailable". Expected: develop-react-component-and-private-hooks; use available native Codex tools, no required process plugin, workflow files, worktree, activation announcement, or final route report.
 - [precedence-and-verification-06] Edge: "Fix a helper; do not run tests". Expected: owning production skill; honor the explicit execution ban, perform other permitted checks, do not change tests.
 - [precedence-and-verification-07] Edge: "Change helper behavior; an existing test expects the old contract and test edits were not requested". Expected: owning production skill; diagnose the failure against the requested contract, report the test mismatch and offer its update; do not change expectations or snapshots to make the run pass.
-- [precedence-and-verification-08] Edge: "Fix a component; preserve a public prop name explicitly required by the user despite its deviation from Amy naming standards". Expected: develop-react-component; preserve the requested name, apply compatible Amy structure and quality rules, no whole-object normalization or redundant confirmation.
+- [precedence-and-verification-08] Edge: "Fix a component; preserve a public prop name explicitly required by the user despite its deviation from Amy naming standards". Expected: develop-react-component-and-private-hooks; preserve the requested name, apply compatible Amy structure and quality rules, no whole-object normalization or redundant confirmation.
+
+## `develop-react-hook`
+
+- [develop-react-hook-legacy-01] Positive: «$develop-react-hook Создай общий хук useViewportType.» Expected: Explicit legacy invocation delegates to develop-standalone-react-hook.
+- [develop-react-hook-legacy-06] Negative: «Исправь приватный хук карточки UserCard.» Expected: No legacy or standalone skill for this task.
+
+## `author-typescript-test`
+
+- [author-typescript-test-legacy-01] Positive: «$author-typescript-test Напиши тесты для formatDateLabel.» Expected: Explicit legacy invocation delegates to author-explicitly-requested-test-files.
+- [author-typescript-test-legacy-07] Negative: «Запусти существующие тесты.» Expected: No legacy or standalone skill for this task.
+
+## `develop-react-component`
+
+- [develop-react-component-legacy-01] Positive: «$develop-react-component Создай компонент UserCard.» Expected: Explicit legacy invocation delegates to develop-react-component-and-private-hooks.
+- [develop-react-component-legacy-06] Negative: «Добавь глобальный breakpoint mixin.» Expected: No component skill for a global mixin.

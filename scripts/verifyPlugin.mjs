@@ -301,7 +301,7 @@ const getDirectoryEntries = (root, directory, errors) => {
 };
 
 const validateSkillAgent = (root, skillRoot, errors) => {
-  const explicitOnly = ['codify-rule', 'route-project-changes'].includes(parse(skillRoot).base);
+  const explicitOnly = ['codify-rule', 'route-project-changes', 'develop-react-hook', 'author-typescript-test', 'develop-react-component'].includes(parse(skillRoot).base);
   const path = join(skillRoot, 'agents', 'openai.yaml');
   const agents = getDirectoryEntries(root, skillRoot, errors).find((entry) => entry.name === 'agents');
   if (!agents) {
@@ -454,7 +454,7 @@ const getMarkdownFiles = (root, directory, errors) => {
       }
       if (entry.isDirectory()) {
         walk(entryPath);
-      } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      } else if (entry.isFile() && /\.md$/i.test(entry.name)) {
         files.push(entryPath);
       }
     }
@@ -464,26 +464,50 @@ const getMarkdownFiles = (root, directory, errors) => {
   return files;
 };
 
-const removeCode = (content) => {
-  const lines = content.split(/\r?\n/);
-  let fence = undefined;
-  const visibleLines = [];
-
-  for (const line of lines) {
-    const match = line.match(/^\s*(`{3,}|~{3,})/);
-    if (match !== null) {
-      if (fence === undefined) {
-        fence = match[1][0];
-      } else if (match[1][0] === fence) {
-        fence = undefined;
-      }
-      visibleLines.push('');
-      continue;
+const markdownText = (content) => {
+  let fence;
+  const body = content.replace(/^\uFEFF/, '').replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, '');
+  return body.split(/\r?\n/).map(line => {
+    const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (fence) {
+      if (marker && marker[1].startsWith(fence) && !marker[2].trim()) fence = undefined;
+      return '';
     }
-    visibleLines.push(fence === undefined ? line.replace(/`[^`\r\n]*`/g, '') : '');
-  }
+    if (marker) {
+      fence = marker[1];
+      return '';
+    }
+    return line;
+  }).join('\n').replace(/<!--[\s\S]*?(?:-->|$)/g, '');
+};
 
-  return visibleLines.join('\n');
+const inlineCode = /(?<!`)(`+)(?!`)([^\n]*?)(?<!`)\1(?!`)/g;
+
+const markdownAnchors = (text) => {
+  const anchors = new Set();
+  const headings = new Map();
+  const lines = text.split('\n');
+  for (const [index, line] of lines.entries()) {
+    if (/^(?: {4}|\t)/.test(line)) continue;
+    for (const match of line.replace(inlineCode, '').matchAll(/<a\s+[^>]*?\b(?:id|name)\s*=\s*(["'])(.*?)\1/gi)) {
+      anchors.add(match[2]);
+    }
+    const heading = line.match(/^ {0,3}#{1,6}[ \t]+(.+)$/);
+    const setext = line.trim() && /^ {0,3}(?:=+|-+)\s*$/.test(lines[index + 1] ?? '');
+    if (!heading && !setext) continue;
+    const title = heading ? heading[1].replace(/\s+#+\s*$/, '') : line;
+    const base = title.trim().replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/<[^>]+>/g, '').replace(inlineCode, '$2').toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}_ -]/gu, '').replaceAll(' ', '-');
+    if (!base) continue;
+    let slug = base;
+    let suffix = headings.get(base) ?? 0;
+    while (headings.has(slug)) slug = base + '-' + ++suffix;
+    headings.set(base, suffix);
+    headings.set(slug, 0);
+    anchors.add(slug);
+  }
+  return anchors;
 };
 
 const parseLinkTarget = (source, target, errors) => {
@@ -504,8 +528,9 @@ const parseLinkTarget = (source, target, errors) => {
   return undefined;
 };
 
-const validateLinks = (root, source, content, errors) => {
-  const visible = removeCode(content);
+const validateLinks = (root, source, content, errors, anchors) => {
+  const text = markdownText(content);
+  const visible = text.replace(inlineCode, '');
   const definitions = [...visible.matchAll(/^\s{0,3}\[[^\]]+\]:\s*(.+)$/gm)].map((match) => [match[0], match[1]]);
   const labels = new Set([...visible.matchAll(/^\s{0,3}\[([^\]]+)\]:/gm)].map((match) => match[1].toLowerCase().replace(/\s+/g, ' ')));
   for (const match of visible.matchAll(/\[([^\]\r\n]+)\]\[([^\]\r\n]*)\]/g)) {
@@ -514,20 +539,23 @@ const validateLinks = (root, source, content, errors) => {
   }
   for (const match of [...visible.matchAll(LINK_PATTERN), ...definitions]) {
     const linkTarget = parseLinkTarget(source, match[1], errors);
-    if (linkTarget === undefined || linkTarget === '' || linkTarget.startsWith('#') || /^(?:https?|mailto):/.test(linkTarget)) {
+    if (!linkTarget || /^(?:https?|mailto):/i.test(linkTarget)) {
       continue;
     }
 
     const encodedPath = linkTarget.split(/[?#]/, 1)[0];
+    const hash = linkTarget.indexOf('#');
     let localPath;
+    let fragment;
     try {
       localPath = decodeURIComponent(encodedPath);
+      if (hash !== -1) fragment = decodeURIComponent(linkTarget.slice(hash + 1));
     } catch (error) {
       errors.push(`${source}: invalid URL encoding in local link ${linkTarget}: ${getErrorMessage(error)}`);
       continue;
     }
 
-    const targetPath = resolve(dirname(source), localPath);
+    const targetPath = localPath ? resolve(dirname(source), localPath) : source;
     if (/^(?:[A-Za-z]:|[\\/])/.test(localPath)) {
       errors.push(`${source}: local link must be relative: ${linkTarget}`);
       continue;
@@ -536,10 +564,18 @@ const validateLinks = (root, source, content, errors) => {
     if (targetInfo !== undefined && targetInfo.isDirectory()) {
       errors.push(`${source}: local link points to a directory ${linkTarget}`);
     }
+    if (!fragment || !targetInfo?.isFile() || !/\.md$/i.test(targetPath)) continue;
+    if (!anchors.has(targetPath)) {
+      const target = targetPath === source ? text : markdownText(readText(root, targetPath, errors) ?? '');
+      anchors.set(targetPath, markdownAnchors(target));
+    }
+    if (!anchors.get(targetPath).has(fragment)) {
+      errors.push(`${source}: missing Markdown anchor in ${linkTarget}`);
+    }
   }
 };
 
-const validateMarkdownDirectory = (root, directory, errors) => {
+const validateMarkdownDirectory = (root, directory, errors, anchors) => {
   const directoryInfo = getPathInfo(root, directory, errors, 'required directory');
   if (directoryInfo === undefined) {
     return;
@@ -552,7 +588,7 @@ const validateMarkdownDirectory = (root, directory, errors) => {
   for (const source of getMarkdownFiles(root, directory, errors)) {
     const content = readText(root, source, errors);
     if (content !== undefined) {
-      validateLinks(root, source, content, errors);
+      validateLinks(root, source, content, errors, anchors);
     }
   }
 };
@@ -597,16 +633,19 @@ export const verifyPlugin = (argumentsList = [], options = {}) => {
   let skillCount = 0;
 
   if (root !== undefined) {
+    const anchors = new Map();
     const manifest = validateManifest(root, errors);
     if (manifest !== undefined) {
       skillCount = validateSkills(root, manifest.skillsRoot, manifest.name, errors);
-      validateMarkdownDirectory(root, manifest.skillsRoot, errors);
+      validateMarkdownDirectory(root, manifest.skillsRoot, errors, anchors);
     }
-    validateMarkdownDirectory(root, join(root, 'references'), errors);
-    for (const entry of getDirectoryEntries(root, root, errors).filter((entry) => entry.isFile() && entry.name.endsWith('.md'))) {
+    validateMarkdownDirectory(root, join(root, 'references'), errors, anchors);
+    for (const entry of getDirectoryEntries(root, root, errors)) {
+      if (entry.name === 'scripts') validateMarkdownDirectory(root, join(root, entry.name), errors, anchors);
+      if (!entry.isFile() || !/\.md$/i.test(entry.name)) continue;
       const source = join(root, entry.name);
       const content = readText(root, source, errors);
-      if (content !== undefined) validateLinks(root, source, content, errors);
+      if (content !== undefined) validateLinks(root, source, content, errors, anchors);
     }
   }
 

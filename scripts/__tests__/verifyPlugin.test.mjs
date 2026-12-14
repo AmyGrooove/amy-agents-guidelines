@@ -176,12 +176,73 @@ for (const target of ['../../../outside.md','%2e%2e/%2e%2e/%2e%2e/outside.md','/
 });
 test('inline, reference и root Markdown проверяются, код игнорируется', t=>{
  const root=fixture(t);
- writeFileSync(join(root,'references/ok.md'),'# OK');
+ writeFileSync(join(root,'references/ok.md'),'# Title');
  writeFileSync(join(root,'README.md'),'[OK](references/ok.md#title)\n[ref][ok]\n[ok]: references/ok.md\n`[missing](absent.md)`\n~~~md\n[missing](absent.md)\n~~~\n');
  assert.deepEqual(verifyPlugin([root]).errors,[]);
  writeFileSync(join(root,'README.md'),'[ref][absent]');
  assert.match(verifyPlugin([root]).errors.join('\n'),/undefined reference/);
 });
+test('локальные якоря учитывают Unicode, код, повторные заголовки и URL-кодирование', t => {
+  const root = fixture(t);
+  writeFileSync(join(root, 'README.md'), [
+    '# Сборка и `API_v2`!', '[раздел](#сборка-и-api_v2)', '[второй](#сборка-и-api_v2-1)',
+    '## Сборка и API_v2 ###', '[третий](#сборка-и-api_v2-2)', '### Сборка и API_v2',
+    '[подробности][guide]', '[guide]: references/guide.md?x=1#%D1%91%D0%B6 "Guide"',
+    '[метка](references/guide.md#Exact)', '[внешняя](https://example.org/#absent)',
+    '[начало](#)', '[файл](references/guide.md#)', '[svg](icon.svg#part)',
+  ].join('\r\n'));
+  writeFileSync(join(root, 'references/guide.md'), 'Ёж\n===\n<a name="Exact"></a>\n');
+  writeFileSync(join(root, 'icon.svg'), '<svg/>');
+  assert.deepEqual(verifyPlugin([root]).errors, []);
+});
+
+test('суффиксы не перекрывают существующие заголовки, frontmatter не создаёт якорей', t => {
+  const root = fixture(t);
+  const path = join(root, 'skills/sample/SKILL.md');
+  const md = validSkill.replace('name: sample', '# Metadata\nname: sample') +
+    '## Sample-1\n### Sample\n[duplicate](#sample-2)\n<a id="Manual"></a>\n[id](#Manual)';
+  writeFileSync(path, md);
+  assert.deepEqual(verifyPlugin([root]).errors, []);
+  writeFileSync(path, md + '\n[invalid](#metadata)');
+  assert.match(verifyPlugin([root]).errors.join('\n'), /missing Markdown anchor in #metadata/);
+});
+
+test('переименование заголовка ломает inline и reference ссылки при повторной проверке', t => {
+  const root = fixture(t);
+  const guide = join(root, 'references/guide.md');
+  writeFileSync(guide, '# Title');
+  writeFileSync(join(root, 'README.md'), '[section](references/guide.md#title)');
+  writeFileSync(join(root, 'skills/sample/SKILL.md'), validSkill + '[S][s]\n[s]: ../../references/guide.md#title');
+  assert.deepEqual(verifyPlugin([root]).errors, []);
+  writeFileSync(guide, '# Renamed');
+  const errors = verifyPlugin([root]).errors;
+  assert.equal(errors.length, 2);
+  for (const error of errors) assert.match(error, /(?:README|SKILL)\.md: missing Markdown anchor in .*guide\.md#title/);
+});
+
+test('разделы и ссылки в коде и комментариях не участвуют в проверке', t => {
+  const root = fixture(t);
+  writeFileSync(join(root, 'README.md'), [
+    '````md', '```', '# Hidden', '[x](#bad)', '````',
+    '<!--', '# Hidden', '[x](#bad)', '-->', '`[x](#bad)`',
+    '[x](#hidden)', '[y](#%ZZ)', '[z](#good)', '## Good',
+  ].join('\n'));
+  const errors = verifyPlugin([root]).errors;
+  assert.equal(errors.length, 2);
+  assert.match(errors.join('\n'), /missing Markdown anchor in #hidden/);
+  assert.match(errors.join('\n'), /invalid URL encoding in local link #%ZZ/);
+});
+
+test('проверяются якоря документации сценариев, путь за пределы плагина отклоняется', t => {
+  const root = fixture(t);
+  mkdirSync(join(root, 'scripts/replay-cases'), { recursive: true });
+  writeFileSync(join(root, 'scripts/replay-cases/README.md'), '[x](#missing)\n[y](../../../outside.md#section)');
+  const errors = verifyPlugin([root]).errors;
+  assert.equal(errors.length, 2);
+  assert.match(errors.join('\n'), /missing Markdown anchor in #missing/);
+  assert.match(errors.join('\n'), /path escapes plugin/);
+});
+
 test('symlink/junction в промежуточной директории отклоняется', t=>{
  const root=fixture(t); const outside=fixture(t);
  symlinkSync(join(outside,'references'), join(root,'references/external'), 'junction');
@@ -308,7 +369,7 @@ for (const [label, content, expected] of [
   assert.match(verifyPlugin([agentFixture(t, content)]).errors.join('\n'), expected);
 });
 
-for (const name of ['codify-rule', 'route-project-changes']) test('explicit-only policy сохраняется для ' + name, t => {
+for (const name of ['codify-rule', 'route-project-changes', 'develop-react-hook', 'author-typescript-test', 'develop-react-component']) test('explicit-only policy сохраняется для ' + name, t => {
   const root = agentFixture(t, validAgent, name);
   const path = join(root, 'skills', name, 'agents/openai.yaml');
   assert.deepEqual(verifyPlugin([root]).errors, []);

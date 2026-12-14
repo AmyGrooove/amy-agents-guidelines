@@ -1,0 +1,3 @@
+interface:
+  display_name: "TypeScript Test Files"
+  short_description: "Explicit requests to write, repair or review test files only"

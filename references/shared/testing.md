@@ -20,7 +20,7 @@ When a test fails, inspect the failure, relevant test and production diffs, cont
 - If an authorized requirement intentionally changes behavior, update the affected test only when test edits are authorized; otherwise report the mismatch and offer the scoped update. Preserve coverage of contracts that remain valid and explain the requirement justifying a changed expectation.
 - If the test, mock, fixture, or environment is defective, establish that cause using the contract and project evidence and correct it only within the authorized scope. A test failure alone is not proof that either the test or production code is wrong. Separate pre-existing failures from regressions.
 
-Never obtain green results by deleting or skipping valid cases, weakening assertions, refreshing snapshots blindly, mocking away the behavior under test, or copying observed output into expected values without contract evidence. Mocks must model the dependency contract and exercise the subject's real decisions. Assert observable outcomes and relevant errors or side effects so the test can detect a plausible defect, rather than merely repeating the implementation. Repair a flawed test when evidence establishes its flaw; do not preserve an incorrect expectation solely because it already exists.
+Never obtain green results by deleting or skipping valid cases, weakening assertions, refreshing snapshots blindly, mocking away the behavior under test, or copying observed output into expected values without contract evidence. Mocks must model the dependency contract and exercise the subject's real decisions. Assert observable outcomes and relevant errors or side effects so the test can detect a plausible defect.
 
 ## Completion
 

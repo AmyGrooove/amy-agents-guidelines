@@ -1,0 +1,3 @@
+interface:
+  display_name: "TanStack Query API and Cache"
+  short_description: "Query hooks, keys, matching invalidations and cache verification"

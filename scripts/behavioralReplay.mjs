@@ -74,12 +74,16 @@ function sessionEvidence(directory) {
   const reads = new Map();
   const invalidLines = [];
   let outcome = 'incomplete';
+  let usage;
   for (const [index, raw] of log.replace(/^\uFEFF/, '').split(/\r?\n/).entries()) {
     if (!raw.trim()) continue;
     let event;
     try { event = JSON.parse(raw); } catch { invalidLines.push(index + 1); continue; }
     if (event?.type === 'turn.failed') outcome = 'failed';
-    if (event?.type === 'turn.completed') outcome = 'completed';
+    if (event?.type === 'turn.completed') {
+      outcome = 'completed';
+      usage = event.usage;
+    }
     if (event?.type !== 'item.completed') continue;
     const evidence = readEvidence(event.item);
     if (typeof evidence !== 'string') continue;
@@ -88,7 +92,14 @@ function sessionEvidence(directory) {
     }
   }
   if (invalidLines.length && outcome === 'completed') outcome = 'incomplete';
-  return { outcome, reads: [...reads].map(([path, line]) => ({ path, line })), invalidLines };
+  const result = { outcome, reads: [...reads].map(([path, line]) => ({ path, line })), invalidLines };
+  if (outcome === 'completed' && usage) {
+    const { input_tokens: input, cached_input_tokens: cached, output_tokens: output } = usage;
+    if ([input, cached, output].every(value => Number.isSafeInteger(value) && value >= 0) && cached <= input) {
+      result.tokens = { input, cached, uncached: input - cached, output };
+    }
+  }
+  return result;
 }
 
 export function report(run) {

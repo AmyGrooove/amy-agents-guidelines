@@ -1,0 +1,3 @@
+interface:
+  display_name: "Shared React Hooks"
+  short_description: "Independent React hooks only. Private hooks belong to the component."

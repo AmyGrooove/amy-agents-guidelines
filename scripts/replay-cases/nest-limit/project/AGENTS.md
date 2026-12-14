@@ -1,0 +1,1 @@
+The host installs ValidationPipe({ transform: true, whitelist: true }). Use class-validator and class-transformer on query DTOs. The service is already registered. No bootstrap or package setup needed.

@@ -50,6 +50,20 @@ test('a malformed log remains incomplete after a completion event', (t) => {
   assert.deepEqual(candidate.invalidLines, [1]);
 });
 
+test('paired replay separates cached input and omits inconsistent usage', (t) => {
+  const { directory, source } = fixture(t);
+  const { run } = prepare(source, directory);
+  for (const [mode, cached] of [['baseline', 101], ['candidate', 70]]) {
+    writeFileSync(join(run, mode, 'events.jsonl'), JSON.stringify({
+      type: 'turn.completed',
+      usage: { input_tokens: 100, cached_input_tokens: cached, output_tokens: 12 },
+    }));
+  }
+  const { baseline, candidate } = report(run);
+  assert.equal(baseline.tokens, undefined);
+  assert.deepEqual(candidate.tokens, { input: 100, cached: 70, uncached: 30, output: 12 });
+});
+
 test('fixture cannot contain the destination directory', (t) => {
   const { source } = fixture(t);
   const target = join(source, '..output');

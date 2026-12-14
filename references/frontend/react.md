@@ -20,6 +20,8 @@ A component with props or logic passes the original props object as the sole arg
 
 JSX uses values and handlers returned by the hook. Small presentation-only combinations of these values and styles, such as `cn(st.root, className)`, may stay in the component. Keep business logic, prop normalization, and substantial derived computations in the hook. A deliberately extracted DOM-attribute rest object may be spread onto its intended element or installed primitive.
 
+Use layout styles such as parent `gap` for visual spacing between JSX elements. Avoid explicit space nodes or spacer characters for layout. Preserve word boundaries in inline prose.
+
 Pass boolean-controlled classes to the project's `cn` as an object when supported, for example `cn(st.root, { [st.root_expanded]: isExpanded })`. When rewriting conditional class selection, check that both outcomes preserve the class string and order, omission of absent classes, and which class expressions are evaluated.
 
 The owned hook computes derived values before `return`. Its returned object only exposes existing variables and handlers, normally through shorthand properties: `return { className, content, handleOpenChange }`. A property may rename an existing variable. Do not call functions or compute expressions in this returned object; for example, compute `const rootClassName = cn(st.root, className)` first if the hook owns that combination, then return `{ className: rootClassName }`. This hook-return rule does not restrict the component's returned JSX or its small presentation-only combinations.
@@ -38,4 +40,4 @@ Use a suitable already installed headless or UI primitive before duplicating it.
 
 Use semantic HTML, keyboard interaction, visible focus, and correct label, error, and description relationships. When visible text already names a native link or button, let that text supply its accessible name and omit redundant `aria-label` or `aria-labelledby`. Give icon-only controls an accessible name.
 
-In Next.js App Router, Server Components are the default. Add `use client` at the smallest boundary requiring state, effects, handlers, browser APIs, client hooks, or a client-only library. A new boundary that materially changes public architecture requires confirmation.
+In Next.js App Router, Server Components are the default. Add `use client` at the smallest boundary requiring state, effects, handlers, browser APIs, client hooks, or a client-only library. Confirm material public architecture changes only if they exceed existing authorization.
