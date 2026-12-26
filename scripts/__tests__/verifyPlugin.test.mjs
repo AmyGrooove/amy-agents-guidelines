@@ -369,16 +369,18 @@ for (const [label, content, expected] of [
   assert.match(verifyPlugin([agentFixture(t, content)]).errors.join('\n'), expected);
 });
 
-for (const name of ['codify-rule', 'route-project-changes', 'develop-react-hook', 'author-typescript-test', 'develop-react-component']) test('explicit-only policy сохраняется для ' + name, t => {
-  const root = agentFixture(t, validAgent, name);
+for (const name of ['amy-init', 'codify-rule', 'route-project-changes', 'develop-react-hook', 'author-typescript-test', 'develop-react-component']) test('политика вызова сохраняется для ' + name, t => {
+  const implicit = name === 'codify-rule';
+  const required = 'requires policy.allow_implicit_invocation: ' + implicit;
+  const root = agentFixture(t, validAgent.replace('false', String(implicit)), name);
   const path = join(root, 'skills', name, 'agents/openai.yaml');
   assert.deepEqual(verifyPlugin([root]).errors, []);
-  writeFileSync(path, validAgent.replace('false', 'true'));
-  assert.match(verifyPlugin([root]).errors.join('\n'), /requires policy.allow_implicit_invocation: false/);
+  writeFileSync(path, validAgent.replace('false', String(!implicit)));
+  assert.ok(verifyPlugin([root]).errors.some(error => error.endsWith(required)));
   writeFileSync(path, validAgent.replace(/policy:[\s\S]*/, ''));
-  assert.match(verifyPlugin([root]).errors.join('\n'), /requires policy.allow_implicit_invocation: false/);
+  assert.ok(verifyPlugin([root]).errors.some(error => error.endsWith(required)));
   rmSync(path);
-  assert.match(verifyPlugin([root]).errors.join('\n'), /requires policy.allow_implicit_invocation: false/);
+  assert.ok(verifyPlugin([root]).errors.some(error => error.endsWith(required)));
 });
 
 test('agent metadata должен быть обычным файлом, symlink отклоняется', t => {

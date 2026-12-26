@@ -1,0 +1,5 @@
+interface:
+  display_name: "Amy Init"
+  short_description: "Set up project docs, design context and feedback"
+policy:
+  allow_implicit_invocation: false

@@ -1,100 +1,64 @@
 # Amy Agents Guidelines
 
-**Стандарты Amy для TypeScript-проектов — в виде плагина для Codex.**
+Плагин для Codex со стандартами Amy для TypeScript, React и NestJS. Помогает проектировать интерфейсы, переносить макеты из Figma в код и поддерживать документацию проекта.
 
-Помогает агенту выбирать место для кода, соблюдать правила разработки и поддерживать актуальный контекст проекта. Специализированные skills подбираются по задаче и владельцу изменяемого объекта.
+## Установка
 
-Категория плагина — **Developer Tools**: его навыки предназначены для разработки кода и проектной документации. Плагин содержит инструкции и справочные стандарты, без собственного MCP-сервера.
+Выберите marketplace с плагином Amy через `codex plugin marketplace list`. Если локальный marketplace ещё не подключён, добавьте его командой `codex plugin marketplace add /path/to/marketplace`.
 
-## Возможности
-
-| Направление | Что входит |
-| --- | --- |
-| Frontend | [Визуальный дизайн страниц и компонентов](skills/design-web-ui/SKILL.md), React-компоненты и хуки, Effector, TanStack Query, SCSS |
-| Backend | NestJS endpoints и модули, Mongoose entities и репозитории |
-| Архитектура | Создание Next.js, Vite и NestJS проектов; размещение TypeScript-объектов |
-| Контекст и качество | AGENTS.md, закрепление рабочих правил, тесты и Storybook по явному запросу |
-
-AGENTS.md и связанную агентную документацию можно создать по запросу. Путь задаёт пользователь или действующий маршрут в `AGENTS.md`. При первой настройке без заданного пути используется `agents/index.md`. При реализации поддерживаются только затронутые документы об уже описанных предметах; новые темы документации требуют запроса.
-
-При настройке сбора замечаний рядом с индексом создаётся файл по правилам именования проекта. Имя по умолчанию — `agent-feedback.md`. По маршруту из `AGENTS.md` агент использует и уточняет проектные напоминания из правок пользователя. Общие пробелы отправляются в [plugin-feedback.md](plugin-feedback.md) исходного репозитория плагина. Если агент неоднократно пропускал действующее правило, замечание закрывается после [проверки в свежей сессии](skills/document-agent-context/SKILL.md#closing-repeated-misses).
-
-## Требования и установка
-
-Для использования нужен Codex с поддержкой плагинов и marketplace. Для локальных проверок нужен Node.js с командами `--check` и `--test`; зависимости npm и сборка не требуются. Приведённые проверки выполняются из корня source checkout.
-
-Плагин устанавливается через marketplace, в котором зарегистрирован `amy-agents-guidelines`. Для локального marketplace укажите путь к его корню и имя из его манифеста; корни настроенных marketplace можно посмотреть командой `codex plugin marketplace list`:
+Укажите имя marketplace вместо `marketplace-name`.
 
 ```sh
-codex plugin marketplace add /path/to/marketplace
 codex plugin add amy-agents-guidelines --marketplace marketplace-name
 ```
 
-Замените `/path/to/marketplace` и `marketplace-name` своими значениями. Корень этого репозитория сам по себе не является marketplace. Если marketplace уже настроен, достаточно второй команды.
+## Как пользоваться
 
-## Использование
+Откройте проект в Codex и опишите задачу. Агент сам выберет подходящие навыки.
 
-Для компонентов и приватных хуков используется `develop-react-component-and-private-hooks`, для самостоятельных хуков — `develop-standalone-react-hook`, для запрошенной работы с тестами — `author-explicitly-requested-test-files`. Прежние имена `develop-react-component`, `develop-react-hook` и `author-typescript-test` сохранены для прямого вызова.
+- «Собери форму входа на React из компонентов проекта и проверь её на телефоне».
+- «Добавь в NestJS метод получения списка заказов с пагинацией».
+- «Перенеси выделенный экран из Figma в код и сравни результат с макетом».
+- «Инициализируй Variables в Figma из токенов проекта, только если в файле и подключённых библиотеках нет подходящей системы переменных».
 
-После установки описывайте задачу обычным языком:
+Чтобы настроить документацию для следующих чатов, отправьте [`$amy-init`](skills/amy-init/SKILL.md). Агент обновит `AGENTS.md`, составит карту проекта, настроит сбор замечаний и опишет дизайн, если в проекте есть интерфейс. Для одного раздела можно уточнить запрос, например `$amy-init только дизайн`.
 
-> Создай React-компонент по стандартам проекта.
->
-> Спроектируй и реализуй страницу настроек с чёткой визуальной иерархией и проверь её в браузере.
->
-> Добавь NestJS endpoint для получения коллекции.
->
-> Создай проектный AGENTS.md и связанную агентную документацию на основе кода проекта.
+Для проверки без правок вызовите [`$review-implementation`](skills/review-implementation/SKILL.md). Агент сверит результат с запросом и проверит, как изменения влияют на остальной код.
 
-Явные требования пользователя, инструкции проекта и обязательные контракты имеют приоритет над стандартами плагина. Навыки находятся в `skills/`, общие правила — в [workflow-and-authority.md](references/shared/workflow-and-authority.md).
+## Подключение Figma через Figwright
 
-## Структура плагина
+1. Убедитесь, что в `PATH` доступны Node.js 20.19.x или 22.12+ и npm. При первом запуске встроенный MCP-сервер установит зависимости из npm или локального кэша.
+2. Откройте макет в Figma и запустите в нём [Figwright](https://github.com/awdr74100/figwright).
+3. В новом чате Codex попросите проверить подключение. Статус `server-only` означает, что сервер запущен, но файл Figma ещё не подключён.
 
-- [plugin.json](plugin.json) — метаданные, версия и настройки OpenAI в `extensions.com.openai`.
-- `skills/<name>/SKILL.md` — специализированные навыки; `agents/openai.yaml` внутри навыков — настройки их обнаружения.
-- `references/` — общие и предметные стандарты; [workflow-and-authority.md](references/shared/workflow-and-authority.md) — общие правила работы.
-- `scripts/` — валидатор плагина, инструменты оценки маршрутизации, `routing-expectations.json` с ожиданиями и локальные тесты в `__tests__/`.
-- `assets/` — визуальные ресурсы; [AGENTS.md](AGENTS.md) — правила сопровождения.
+Для проверки без изменений попросите Amy проверить выбранный компонент. Инструмент `amy_figma_check` показывает подключение, проверяет границы элементов в Auto Layout и по запросу возвращает превью. Возможную обрезку агент сверяет с изображением.
+
+Для диагностики задержек ищите в stderr MCP строки с префиксом `[amy-figwright]`. В них указаны имя вызова, статус и время в миллисекундах. `direct` обозначает прямой запрос, `internal` — вложенный вызов Figwright, `adapter` — общее время проверки или поиска по индексу с учётом очереди и вложенных вызовов.
+
+Материалы [Figwright](https://github.com/awdr74100/figwright/tree/main/skills) используются по [лицензии MIT](figwright/LICENSE).
 
 ## Локальные тесты и валидация
 
+Из корня репозитория запустите проверки плагина, ссылок и выбора навыков.
+
 ```sh
-node --check scripts/verifyPlugin.mjs
-node --check scripts/evaluateRouting.mjs
-node --check scripts/verifyInstalledPlugin.mjs
 node scripts/verifyPlugin.mjs .
 node scripts/evaluateRouting.mjs check
-node scripts/verifyInstalledPlugin.mjs
 node --test scripts/__tests__/*.test.mjs
-git diff --check
 ```
 
-`verifyPlugin.mjs` проверяет manifest, ограничения Agent Skills, поддерживаемый YAML/frontmatter, explicit-only policy, ресурсы, пути и локальные Markdown-ссылки. Внешние ссылки не загружаются. Symlinks и junctions отклоняются. Поддерживаются строки, literal/folded blocks и вложенная строковая metadata. Неподдерживаемый YAML явно отклоняется. Ограничения формата сверены со [спецификацией Agent Skills](https://agentskills.io/specification), manifest — со [схемой Agent Plugins 1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json).
+После [обновления плагина](AGENTS.md) сравните установленную копию с исходниками командой `node scripts/verifyInstalledPlugin.mjs /path/to/installed/plugin`.
 
-В корне, `skills/`, `references/` и `scripts/` проверяются ссылки вида `#раздел` и `file.md#раздел`, включая ссылки через определения. Валидатор распознаёт заголовки с `#` или подчёркиванием, суффиксы повторов `-1`, `-2` и HTML-якоря `<a id="…">` и `<a name="…">`. При ошибке он показывает исходный файл и ссылку.
+### Объём инструкций
 
-CLI дополнительно вызывает `skills-ref validate` для каждого skill, если валидатор установлен отдельно и доступен в PATH. Его отсутствие явно выводится как `skipped`; зависимости автоматически не устанавливаются. Команда `node scripts/verifyPlugin.mjs . --skills-ref` требует эту проверку: отсутствие валидатора или ошибка дают ненулевой exit code. Собственные semantic/security проверки сохраняются независимо от внешнего валидатора.
-
-`evaluateRouting.mjs check` проверяет 253 offline-сценария, структурированные expectations, хеши исходных строк и границы skills. Unit-тесты проверяют локальные инструменты и правила. Синтетические решения не подтверждают реальную активацию skills, чтение инструкций или качество реализации (`modelBehaviorEvaluated: false`). API-зависимые команды evaluator удалены.
-
-Поведение Codex можно сравнить в [свежих сессиях с плагином и без него](references/shared/routing-evaluation.md#fresh-codex-sessions). Для React, TanStack Query, NestJS и Mongoose подготовлены [задачи и критерии оценки](scripts/replay-cases/README.md). `behavioralReplay.mjs` готовит одинаковые рабочие копии и сводит изменения файлов, наблюдаемые чтения и доступную статистику токенов за один ход. Суммарный ввод включает повторную передачу контекста.
-
-`verifyInstalledPlugin.mjs` без аргументов создаёт временную копию layout, проверяет manifest, все 20 skills, references, ссылки и побайтовую целостность файлов через SHA-256, затем удаляет копию. Для проверки фактической установки: `node scripts/verifyInstalledPlugin.mjs /path/to/installed/plugin`. Необязательный второй аргумент задаёт source checkout. Сравниваются все файлы, кроме Git-метаданных; дополнительные, отсутствующие и изменённые файлы дают ошибку. Это локальная проверка структуры, а не имитация установки или активации через Codex.
-
-## Обновление и сопровождение
-
-Источник правды — source checkout. Меняйте файлы только в нём; установленные и кэшированные копии напрямую не редактируйте. Сохраняйте [правила сопровождения](AGENTS.md).
-
-1. Обновите версию в `plugin.json`: `MAJOR.MINOR.PATCH` без суффиксов. PATCH — исправления и уточнения, MINOR — совместимые возможности, MAJOR — несовместимые изменения; выбранная часть увеличивается на 1, младшие обнуляются.
-2. Выполните локальные проверки выше.
-3. Синхронизируйте содержимое плагина из source checkout в каталог, указанный локальным marketplace; Git-метаданные не копируйте. Если marketplace ссылается непосредственно на source checkout, отдельное копирование не требуется.
-4. Переустановите плагин через настроенный marketplace:
+Для статического замера укажите локальный [словарь OpenAI](https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken). Одним и тем же скриптом можно сравнить две копии плагина.
 
 ```sh
-codex plugin remove amy-agents-guidelines --marketplace marketplace-name
-codex plugin add amy-agents-guidelines --marketplace marketplace-name
+node scripts/measureGuidance.mjs /path/to/o200k_base.tiktoken /path/to/previous/plugin
+node scripts/measureGuidance.mjs /path/to/o200k_base.tiktoken
+node scripts/measureGuidance.mjs --check /path/to/o200k_base.tiktoken
 ```
 
-5. Проверьте установленную версию и совпадение файлов с source checkout, затем выполните `node scripts/verifyInstalledPlugin.mjs /path/to/installed/plugin`, заменив путь фактическим каталогом установленного плагина.
+Для каждого сценария суммируются полные файлы выбранного набора с переводами строк LF, без повторов. Для Figma взяты навыки и обязательные чтения из `figma-build-01`. Общий workflow входит в каждый набор. Описания всех навыков и самопроверка показаны отдельно. Выбор разделов, дополнительные чтения, код и инструменты меняют расход в реальном чате. Для оценки поведения используйте [парные прогоны](references/shared/routing-evaluation.md#fresh-codex-sessions).
 
-Не добавляйте cachebuster, не меняйте код сопровождаемых проектов и не создавайте Git-коммиты при сопровождении плагина.
+Перед выпуском запускайте `--check`. Рост любого показателя сверх [бюджета](scripts/guidance-budgets.json) завершает проверку с кодом 1. Меняйте лимит только после проверки причины и качества. Для [слепого сравнения](scripts/replay-cases/README.md#blind-comparison) оценивайте правки до просмотра журналов и расхода токенов.

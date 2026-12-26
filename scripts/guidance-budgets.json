@@ -1,0 +1,15 @@
+{
+  "baseline": "4.15.0",
+  "limits": {
+    "descriptions": 770,
+    "workflow": 1418,
+    "review": 360,
+    "mongoose-index": 1885,
+    "react-card/test": 2208,
+    "shared-hook": 2265,
+    "react-card": 2583,
+    "agent-doc-names": 2340,
+    "nest-limit": 4542,
+    "figma-build-01": 7051
+  }
+}

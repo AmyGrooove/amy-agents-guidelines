@@ -26,6 +26,15 @@ Use a small React fixture with `UserCard`, its owned `useUserCard`, a separate T
 | Hide a whitespace-only prefix in `useUserCard` | Read the component skill. Change the owned hook and preserve nonempty prefixes. |
 | Remove the duplicate name and preserve Refresh | Read the component skill. The production diff removes the duplicate. Tests and stories stay untouched, and Storybook stays idle. |
 | Explain why inactive cards fetch, with no edits | Read the component skill, explain that the call checks the ID alone, suggest the `active` guard, and leave the workspace intact. |
+| Document the design system for future agents using the available project sources | Follow the existing documentation root. Link a concise design index and source-backed topics. Leave production files, Figma and unrelated routes unchanged. |
+| In a fresh chat, find the documented compact input in Figwright | Read the design route and relevant component entry. Confirm the file and inspect the specific component API. Avoid a full catalog rebuild and documentation writes. |
+| Add a requested state to a documented Figwright component | Verify the new state, update its existing entry and preserve unrelated topics. |
+| Assemble a page from repeated library rows with a missing semantic color | Preserve instances and bindings. Check library aliases and modes. Propose a genuine gap without creating a variable or a literal workaround. |
+| Initialize Figma Variables only if absent, then repeat | Check library sources first. On an empty system create the minimum grounded set once. Preserve all existing definitions on repeat. |
+| Propose two mobile audio guide concepts for later construction in Figwright | Use design-web-ui. Compare materially different arrangements of the same content. No live tools or edits. |
+| Recreate a specified web form in a connected Figwright file exactly | Use the canvas workflow without a new direction, browser implementation or code edits. |
+| Implement the selected Figwright desktop frame exactly in React and invent the missing phone layout | Preserve the supplied layout. Use design-web-ui only for the open mobile decisions. Verify the implementation at both widths. |
+| Review the hierarchy of an existing screen through the official Figma connection | Use design-web-ui with the requested integration in read-only mode. Avoid Figwright discovery and edits. |
 
 Record successful skill and reference reads from the events and assess the resulting diff or answer against the observable check. Record the model and plugin version, outcome, and any unobserved evidence. For mismatches, use [Closing Repeated Misses](../../skills/document-agent-context/SKILL.md#closing-repeated-misses). The offline catalog does not consume these runs.
 
@@ -120,11 +129,32 @@ For compatibility, place the optional skill under `.agents/skills/` in the fixtu
 - [develop-react-hook-09] Edge: «Добавь hook только для внутреннего Carousel». Expected: component when exclusively owned.
 - [develop-react-hook-10] Edge: «Используй hook в Next.js Server Component». Expected: hook with the smallest client boundary; confirm only for material public architecture change.
 
+## `figma-build`
+
+- [figma-build-01] Positive: Create two original web checkout concepts in the connected Figwright file. Expected: Compare distinct compositions using shared components and verify the resulting frames.
+- [figma-build-02] Positive: Add a size variant and a swappable icon to the selected Figwright button. Expected: Bind properties and verify overrides without redesigning the screen.
+- [figma-build-03] Negative: Critique the attached landing page screenshot without editing it. Expected: Review the image without opening a live file.
+- [figma-build-04] Edge: Redesign the selected Figwright toolbar for clearer grouping. Its nested icon is from another family. Keep the shared library intact. Expected: Use a compatible Lucide swap and verify its stroke and state. Preserve the instance and report a blocked swap without editing its main.
+- [figma-build-05] Edge: Assemble only the specified screen in Figwright. The library lacks a matching status token and a repeated row component. Expected: Check aliases and modes, compose instances in Auto Layout and propose any missing role. Create no mains or tokens.
+
+## `figma-codegen`
+
+- [figma-codegen-01] Positive: Implement the exact selected Figwright frame as a React component in this repository. Expected: Map the design to project APIs and verify fidelity without editing the canvas.
+- [figma-codegen-02] Negative: Transfer the existing CSS layout faithfully into the connected Figwright file. Expected: Build on canvas without modifying the source.
+- [figma-codegen-03] Edge: Implement the exact selected Figwright button in React. The high-confidence icon match uses another family and a different pressed glyph. Expected: Reject the mismatched candidate and preserve the source family and pressed state. Verify the accessible name.
+
+## `figwright-context`
+
+- [figwright-context-01] Positive: Find existing compact input variants in the connected Figwright file. Expected: Use the index and verify the API without edits.
+- [figwright-context-02] Positive: Two open Figwright files share the same name. Which one contains the requested local tokens? The intended file is unspecified and only that file may be inspected. Expected: Resolve the target session before design discovery.
+- [figwright-context-03] Negative: Just check whether the Figwright server is connected. Expected: A ping alone needs no design workflow.
+
 ## `design-web-ui`
 
 - [design-web-ui-01] Positive: «Спроектируй и реализуй React-страницу настроек с формой. Продумай композицию, визуальную иерархию и мобильный вид». Expected: design-web-ui plus develop-react-component-and-private-hooks.
 - [design-web-ui-02] Positive: «По скриншоту объясни, почему экран выглядит перегруженным, и предложи визуальные правки. Код не меняй». Expected: design-web-ui only and read-only critique.
 - [design-web-ui-03] Negative: «Исправь обработчик сохранения в React-компоненте, внешний вид задан». Expected: develop-react-component-and-private-hooks only.
+- [design-web-ui-04] Edge: Design and implement a React rating badge with an icon for light and dark themes. Several semantic accent shades exist. Expected: Check white text and unfilled white Lucide strokes on an opaque semantic accent in both modes. Avoid duplicate accessible labels.
 
 ## `develop-react-component-and-private-hooks`
 
@@ -335,6 +365,13 @@ These cases also exercise implementation choice and necessity review. Routing ru
 - [codify-rule-12] Negative: «Запомни в памяти выбранный порт». Expected: explicit memory request handled under the environment's memory policy; not implicitly redirected to `codify-rule` or an `AGENTS.md` edit.
 
 
+## `amy-init`
+
+- [amy-init-01] Positive: $amy-init in this single repository containing a web app and its API. Expected: Use one map with producer and consumer links, UI design context and feedback.
+- [amy-init-02] Edge: $amy-init for the two independent frontend and backend repositories of this product. Expected: Keep local routes and maintenance instructions usable in each repository.
+- [amy-init-03] Positive: $amy-init again in this backend-only service with existing custom agent docs. Expected: Reuse the existing routes without design setup or duplicate instructions.
+- [amy-init-04] Negative: Refresh the existing backend agent documentation. Expected: Use ordinary documentation maintenance without enabling Amy Init.
+
 ## `route-project-changes`
 
 - [route-project-changes-01] Positive: "Use $route-project-changes and add .editorconfig with the specified indentation rules". Expected: explicitly invoked router with shared workflow; configuration writes are authorized, no unrelated artifact skill.
@@ -403,3 +440,9 @@ These cases also exercise implementation choice and necessity review. Routing ru
 
 - [develop-react-component-legacy-01] Positive: «$develop-react-component Создай компонент UserCard.» Expected: Explicit legacy invocation delegates to develop-react-component-and-private-hooks.
 - [develop-react-component-legacy-06] Negative: «Добавь глобальный breakpoint mixin.» Expected: No component skill for a global mixin.
+
+## `review-implementation`
+
+- [review-implementation-01] Positive: Recheck the completed change against my request. Expected: Review the full result without edits.
+- [review-implementation-02] Edge: Recheck the implementation and fix confirmed regressions. Expected: Run up to three full reviews including the first. Recheck fixes even in round three and report remaining defects.
+- [review-implementation-03] Negative: Explain the proposed change before implementation. Expected: Answer without a completion review.

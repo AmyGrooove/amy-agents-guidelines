@@ -1,47 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="bg" x1="72" y1="48" x2="440" y2="464" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#111827"/>
-      <stop offset="1" stop-color="#090B13"/>
+    <linearGradient id="pink" x1="0" y1="100" x2="0" y2="432" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9CCB"/>
+      <stop offset="1" stop-color="#F14B8D"/>
     </linearGradient>
-    <linearGradient id="edge" x1="96" y1="116" x2="416" y2="396" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#22D3EE"/>
-      <stop offset="0.52" stop-color="#818CF8"/>
-      <stop offset="1" stop-color="#C084FC"/>
-    </linearGradient>
-    <linearGradient id="core" x1="204" y1="196" x2="308" y2="316" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#22D3EE"/>
-      <stop offset="0.48" stop-color="#6366F1"/>
-      <stop offset="1" stop-color="#A855F7"/>
-    </linearGradient>
-    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(256 256) rotate(90) scale(180)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6366F1" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
-    </radialGradient>
   </defs>
 
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect x="1" y="1" width="510" height="510" rx="111" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
-  <circle cx="256" cy="256" r="180" fill="url(#halo)"/>
-
-  <g stroke="url(#edge)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M116 164H148L208 220"/>
-    <path d="M116 256H198"/>
-    <path d="M116 348H148L208 292"/>
-    <path d="M304 220L364 164H396"/>
-    <path d="M314 256H396"/>
-    <path d="M304 292L364 348H396"/>
+  <rect width="512" height="512" rx="112" fill="#FFF2E7"/>
+  <g transform="translate(256 256) scale(1.18) translate(-256 -251)">
+    <path fill="#E62448" d="M105 246C105 13 407 13 407 246Z"/>
+    <path fill="url(#pink)" d="M101 220Q92 151 105 85Q109 65 127 75L204 125Q256 109 308 125L385 75Q403 65 407 85Q420 151 411 220Z"/>
+    <path fill="#FFD1A5" d="M132 190L134 116L184 150ZM380 190L378 116L328 150Z"/>
+    <path fill="url(#pink)" d="M256 114C161 114 91 181 87 275Q85 332 53 372Q47 382 60 384Q95 389 129 375L110 409Q105 419 118 420L180 413Q256 449 332 413L394 420Q407 419 402 409L383 375Q417 389 452 384Q465 382 459 372Q427 332 425 275C421 181 351 114 256 114Z"/>
+    <path fill="#31203D" d="M213 185C158 199 128 235 128 298C128 368 178 395 256 395C334 395 384 368 384 298C384 250 368 224 343 212Q319 201 304 179Q276 229 206 232Q192 232 200 225Q226 206 235 184Q238 177 230 180Z"/>
+    <path stroke="#FFF6ED" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M192 265L232 301L192 337M269 337H323"/>
   </g>
-
-  <g fill="#111827" stroke="url(#edge)" stroke-width="10">
-    <rect x="92" y="140" width="48" height="48" rx="14"/>
-    <rect x="92" y="232" width="48" height="48" rx="14"/>
-    <rect x="92" y="324" width="48" height="48" rx="14"/>
-    <rect x="372" y="140" width="48" height="48" rx="14"/>
-    <rect x="372" y="232" width="48" height="48" rx="14"/>
-    <rect x="372" y="324" width="48" height="48" rx="14"/>
-  </g>
-
-  <path d="M256 180L322 218V294L256 332L190 294V218L256 180Z" fill="url(#core)" stroke="#E0E7FF" stroke-opacity="0.9" stroke-width="8" stroke-linejoin="round"/>
-  <path d="M224 226L256 258L288 226M256 258V292M240 278L256 294L272 278" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

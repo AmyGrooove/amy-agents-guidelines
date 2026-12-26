@@ -1,0 +1,6 @@
+interface:
+  display_name: "Figwright Context"
+  short_description: "Look up Figma design tokens and components across chats"
+  default_prompt: "Use $figwright-context to find reusable assets for the current Figma task."
+policy:
+  allow_implicit_invocation: true

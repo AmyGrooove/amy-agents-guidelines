@@ -1,11 +1,11 @@
 ---
 name: codify-rule
-description: Use when the user explicitly requests persisting or amending a lasting working rule. Feedback, repetition, and task-only constraints alone do not activate it; memory updates are separate.
+description: Use when explicitly asked to persist or amend standing rules. Skip memory updates, feedback, repetition and task-only constraints.
 ---
 
 # Codify Rule
 
-Turn an explicitly selected instruction into a scoped, actionable rule. Codification requires an explicit request. Invoking this skill without identifying the rule requires clarification, not invention. Never update memory unless the user directly requests a memory change; a request to establish a rule is not such a request.
+A direct request to save or revise a standing rule is sufficient, even without naming the skill. If the rule is unclear, clarify before writing. A correction alone grants no permission to persist it. Handle explicit memory requests separately.
 
 Follow [workflow and authority](../../references/shared/workflow-and-authority.md) once. This skill owns rule wording and scope; it does not authorize implementing the behavior described by the rule. Use [document-agent-context](../document-agent-context/SKILL.md) only when project documentation or its routing also needs maintenance.
 

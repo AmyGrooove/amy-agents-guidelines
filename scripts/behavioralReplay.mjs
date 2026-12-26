@@ -52,7 +52,7 @@ export function prepare(fixture, parent) {
 }
 
 function readEvidence(item) {
-  if (item?.type === 'mcp_tool_call' && item.status === 'completed' && !item.error && !item.result?.is_error && ['read_file', 'read_text'].includes(item.tool)) {
+  if (item?.type === 'mcp_tool_call' && item.status === 'completed' && !item.error && !item.result?.is_error && !item.result?.isError && ['read_file', 'read_text'].includes(item.tool)) {
     return item.arguments?.path ?? item.arguments?.file_path ?? '';
   }
   if (item?.type === 'command_execution' && item.exit_code === 0 && item.aggregated_output?.trim()) {
@@ -72,6 +72,10 @@ function sessionEvidence(directory) {
   }
 
   const reads = new Map();
+  const lastText = new Map();
+  const repeatedReads = [];
+  const mcp = new Map();
+  let turns = 0;
   const invalidLines = [];
   let outcome = 'incomplete';
   let usage;
@@ -79,20 +83,47 @@ function sessionEvidence(directory) {
     if (!raw.trim()) continue;
     let event;
     try { event = JSON.parse(raw); } catch { invalidLines.push(index + 1); continue; }
+    if (event?.type === 'turn.failed' || event?.type === 'turn.completed') turns++;
     if (event?.type === 'turn.failed') outcome = 'failed';
     if (event?.type === 'turn.completed') {
       outcome = 'completed';
       usage = event.usage;
     }
     if (event?.type !== 'item.completed') continue;
-    const evidence = readEvidence(event.item);
-    if (typeof evidence !== 'string') continue;
-    for (const [path] of evidence.replaceAll('\\', '/').replace(/\/{2,}/g, '/').matchAll(/(?:skills\/[a-z0-9-]+\/SKILL\.md|references\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.md)\b/g)) {
+    const item = event.item;
+    if (item?.type === 'mcp_tool_call' && item.status === 'completed' && !item.error &&
+        !item.result?.is_error && !item.result?.isError && Array.isArray(item.result?.content)) {
+      const key = item.server + '/' + item.tool;
+      const stats = mcp.get(key) ?? { calls: 0, textBytes: 0, images: 0 };
+      stats.calls++;
+      for (const block of item.result.content) {
+        if (block?.type === 'text' && typeof block.text === 'string') stats.textBytes += Buffer.byteLength(block.text);
+        if (block?.type === 'image') stats.images++;
+      }
+      mcp.set(key, stats);
+    }
+    const evidence = readEvidence(item);
+    if (!evidence || typeof evidence !== 'string') continue;
+    const paths = evidence.replaceAll('\\', '/').replace(/\/{2,}/g, '/').match(/(?:skills\/[a-z0-9-]+\/SKILL\.md|(?:skills\/[a-z0-9-]+\/)?references\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.md)\b/g) ?? [];
+    for (const path of paths) {
       if (!reads.has(path)) reads.set(path, index + 1);
     }
+    if (paths.length !== 1) continue;
+    const [path] = paths;
+    const content = item.result?.content;
+    const text = item.type === 'command_execution' ? item.aggregated_output
+      : Array.isArray(content) ? content.filter(block => block?.type === 'text').map(block => block.text).join('\n') : '';
+    if (!text.trim()) continue;
+    const previous = lastText.get(path);
+    if (previous?.text === text) {
+      repeatedReads.push({ path, previousLine: previous.line, line: index + 1, bytes: Buffer.byteLength(text) });
+    }
+    lastText.set(path, { text, line: index + 1 });
   }
-  if (invalidLines.length && outcome === 'completed') outcome = 'incomplete';
+  if ((turns !== 1 || invalidLines.length) && outcome === 'completed') outcome = 'incomplete';
   const result = { outcome, reads: [...reads].map(([path, line]) => ({ path, line })), invalidLines };
+  if (repeatedReads.length) result.repeatedReads = repeatedReads;
+  if (mcp.size) result.mcp = Object.fromEntries(mcp);
   if (outcome === 'completed' && usage) {
     const { input_tokens: input, cached_input_tokens: cached, output_tokens: output } = usage;
     if ([input, cached, output].every(value => Number.isSafeInteger(value) && value >= 0) && cached <= input) {

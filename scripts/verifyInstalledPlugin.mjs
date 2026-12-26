@@ -47,13 +47,27 @@ export function verifyInstallation(source, installed) {
   for (const root of [source, installed]) {
     const result = verifyPlugin([root]);
     if (result.errors.length) throw new Error(result.errors.join('\n'));
-    if (result.skillCount !== 20) throw new Error(root + ': expected all 20 skills');
+    if (result.skillCount !== 25) throw new Error(root + ': expected all 25 skills');
+    const readJSON = file => JSON.parse(readFileSync(containedPath(root, file), 'utf8'));
+    const config = readJSON('mcp.json');
+    const server = config.mcpServers?.figwright;
+    if (config.$schema !== 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json' ||
+        server?.type !== 'stdio' || server.command !== 'node' ||
+        server.args?.length !== 1 || server.args[0] !== '${PLUGIN_ROOT}/figwright/context.mjs') {
+      throw new Error(root + ': invalid Figwright MCP configuration');
+    }
+    const version = readJSON('figwright/package.json').dependencies['@figwright/mcp'];
+    const locked = readJSON('figwright/package-lock.json').packages['node_modules/@figwright/mcp'];
+    if (!version || version !== locked.version || !locked.integrity) throw new Error(root + ': invalid Figwright lock');
+    for (const file of ['figwright/context.mjs', 'figwright/runtime.mjs', 'figwright/check.mjs', 'figwright/indexPage.mjs']) {
+      if (!lstatSync(containedPath(root, file)).isFile()) throw new Error(root + ': missing ' + file);
+    }
   }
   const expected = snapshot(source);
   const actual = snapshot(installed);
   if (JSON.stringify(expected) !== JSON.stringify(actual)) throw new Error('Installed files differ from source');
   const manifest = JSON.parse(readFileSync(containedPath(installed, 'plugin.json'), 'utf8'));
-  return { status: 'pass', version: manifest.version, skills: 20, files: Object.keys(actual).length, modelBehaviorEvaluated: false };
+  return { status: 'pass', version: manifest.version, skills: 25, files: Object.keys(actual).length, modelBehaviorEvaluated: false };
 }
 
 export function verifyTemporaryInstallation(source = sourceRoot) {

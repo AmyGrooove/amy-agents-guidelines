@@ -301,11 +301,16 @@ const getDirectoryEntries = (root, directory, errors) => {
 };
 
 const validateSkillAgent = (root, skillRoot, errors) => {
-  const explicitOnly = ['codify-rule', 'route-project-changes', 'develop-react-hook', 'author-typescript-test', 'develop-react-component'].includes(parse(skillRoot).base);
+  const name = parse(skillRoot).base;
+  const explicitOnly = ['amy-init', 'route-project-changes', 'develop-react-hook', 'author-typescript-test', 'develop-react-component'].includes(name);
   const path = join(skillRoot, 'agents', 'openai.yaml');
+  const checkInvocation = (actual) => {
+    if (explicitOnly && actual !== false) errors.push(`${path}: explicit-only skill requires policy.allow_implicit_invocation: false`);
+    if (name === 'codify-rule' && actual !== true) errors.push(`${path}: codify-rule requires policy.allow_implicit_invocation: true`);
+  };
   const agents = getDirectoryEntries(root, skillRoot, errors).find((entry) => entry.name === 'agents');
   if (!agents) {
-    if (explicitOnly) errors.push(`${path}: explicit-only skill requires policy.allow_implicit_invocation: false`);
+    checkInvocation();
     return;
   }
   const agentsInfo = getPathInfo(root, join(skillRoot, 'agents'), errors, 'agents directory');
@@ -314,7 +319,7 @@ const validateSkillAgent = (root, skillRoot, errors) => {
     return;
   }
   if (!getDirectoryEntries(root, join(skillRoot, 'agents'), errors).some((entry) => entry.name === 'openai.yaml')) {
-    if (explicitOnly) errors.push(`${path}: explicit-only skill requires policy.allow_implicit_invocation: false`);
+    checkInvocation();
     return;
   }
   const info = getPathInfo(root, path, errors, 'skill agent metadata');
@@ -383,7 +388,7 @@ const validateSkillAgent = (root, skillRoot, errors) => {
     const asset = getPathInfo(root, resolve(skillRoot, value), errors, `interface.${key}`);
     if (asset && !asset.isFile()) errors.push(`${path}: interface.${key} must point to a regular file`);
   }
-  if (explicitOnly && sections.get('policy')?.get('allow_implicit_invocation') !== false) errors.push(`${path}: explicit-only skill requires policy.allow_implicit_invocation: false`);
+  checkInvocation(sections.get('policy')?.get('allow_implicit_invocation'));
 };
 
 const validateSkills = (root, skillsRoot, pluginName, errors) => {
