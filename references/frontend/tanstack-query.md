@@ -2,7 +2,7 @@
 
 Name one frontend API object `use<Method><Name>`, such as `useGetAccount`, using the common hook-object structure. Define `I<Name>Response` and `I<Name>Body` when a body exists.
 
-Put the raw request function first in the core file and its query or mutation hook below it. Export both through `index.ts`. Use the project's existing `fetchData` utility. For affected HTTP success/error semantics, apply [backend contracts](../backend/backend-contracts.md); query-key-only work does not activate that reference.
+Put the raw request first in the core file, then its hook. Export both through `index.ts`. Reuse `fetchData` or the project equivalent. If missing, inspect callers before adding minimal authorized transport support. Resolve broader infrastructure separately.
 
 TanStack Query owns server cache; keep it out of parallel Effector state.
 

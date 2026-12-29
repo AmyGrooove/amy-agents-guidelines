@@ -1,5 +1,5 @@
 {
-  "baseline": "4.15.0",
+  "baseline": "4.21.0",
   "limits": {
     "descriptions": 770,
     "workflow": 1418,
@@ -10,6 +10,15 @@
     "react-card": 2583,
     "agent-doc-names": 2340,
     "nest-limit": 4542,
-    "figma-build-01": 7051
+    "figma-build-01": 6475,
+    "figwright-recovery": 2510,
+    "nest-limit/sections": 3975,
+    "figma-build-01/sections": 5710,
+    "query-locale": 3165,
+    "effector-model": 2935,
+    "shared-scss": 2785,
+    "react-query": 4305,
+    "react-effector-scss": 5450,
+    "figma-codegen-01": 3845
   }
 }

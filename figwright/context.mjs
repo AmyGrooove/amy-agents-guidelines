@@ -5,14 +5,17 @@ import {createInterface} from 'node:readline'
 import {randomUUID, createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile,rename} from 'node:fs/promises'
 import {join} from 'node:path'
-import {data,serverPath} from './runtime.mjs'
+import * as runtime from './runtime.mjs'
 import {check,checkTool} from './check.mjs'
 import {indexPage} from './indexPage.mjs'
 
-const dir=join(data,'context-v1')
-const server=spawn(process.execPath,[await serverPath()],{stdio:['pipe','pipe','inherit'],windowsHide:true})
+const dir=join(runtime.data,'context-v1')
+const entry=await runtime.serverPath()
+const guard=runtime.createGuard?.(entry)
+const server=spawn(process.execPath,[...(guard?.args??[]),entry],{stdio:['pipe','pipe','inherit'],windowsHide:true})
+let closing=false,uncertain=false
 const send=m=>server.stdin.write(JSON.stringify(m)+'\n')
-const output=m=>process.stdout.write(JSON.stringify(m)+'\n')
+const output=m=>{if(!closing)process.stdout.write(JSON.stringify(m)+'\n')}
 const pending=new Map(), upstream=new Map()
 const requestMeta=new AsyncLocalStorage()
 function protocolMeta(meta){
@@ -47,9 +50,11 @@ function detail(message){
 }
 function call(name,args={}){
  return new Promise((resolve,reject)=>{
+  if(closing)return reject(Error('Client disconnected'))
   const id=randomUUID()
   const finish=measure('internal',name)
   const timer=setTimeout(()=>{
+   uncertain=true
    pending.delete(id)
    finish('timeout')
    reject(Error(name+' timed out after 45000ms'))
@@ -70,7 +75,7 @@ function call(name,args={}){
      finish('ok')
      return resolve(image)
     }
-    if(name!=='list_files'&&blocks.length>1)throw Error('Ambiguous routing or version mismatch — '+detail(blocks[1]?.text))
+    if(!['list_files','ping'].includes(name)&&blocks.length>1)throw Error('Ambiguous routing or version mismatch — '+detail(blocks[1]?.text))
     if(blocks[0]?.type!=='text'||typeof blocks[0].text!=='string')throw Error('Expected MCP text content')
     const value=JSON.parse(blocks[0].text)
     finish('ok')
@@ -143,6 +148,7 @@ async function build(f,old,pageId){
 }
 let timer
 function background(){
+ if(closing)return
  clearTimeout(timer)
  timer=setTimeout(()=>serialize(async()=>{
   const f=await target(),old=await load(f)
@@ -182,6 +188,7 @@ async function lookup({kind,query='',pageId,fresh,cacheOnly=false,offset=0,compa
 
 const input=createInterface({input:process.stdin})
 input.on('line',line=>{
+ if(closing)return
  const m=JSON.parse(line)
  const name=m.method==='tools/call'?m.params.name:null
  const meta=protocolMeta(m.params?._meta)
@@ -191,7 +198,7 @@ input.on('line',line=>{
   const render=id=>call('get_screenshot',{nodeIds:[id],format:'PNG',scale:1})
   requestMeta.run(meta,()=>serialize(async()=>{
    if(name===tool.name)return [{type:'text',text:JSON.stringify(await lookup(m.params.arguments||{}))}]
-   const content=await check(m.params.arguments??{},call,target,render)
+   const content=await check(m.params.arguments??{},call,target,render,runtime.diagnostics)
    if(start!==revision)throw Error('Design changed during inspection. Retry.')
    return content
   })).then(content=>{
@@ -204,7 +211,10 @@ input.on('line',line=>{
   })
   return
  }
- if(m.method&&m.id!=null)upstream.set(m.id,{name:name||m.method,meta,finish:measure('direct',name||m.method)})
+ if(m.method&&m.id!=null){
+  if(upstream.has(m.id))uncertain=true
+  upstream.set(m.id,{name:name||m.method,meta,finish:measure('direct',name||m.method)})
+ }
  server.stdin.write(line+'\n')
 })
 createInterface({input:server.stdout}).on('line',line=>{
@@ -224,7 +234,7 @@ createInterface({input:server.stdout}).on('line',line=>{
   m.result.tools.unshift(checkTool)
   m.result.tools.push(tool)
   output(m)
- }else process.stdout.write(line+'\n')
+ }else if(!closing)process.stdout.write(line+'\n')
  if(!name||m.error||m.result?.isError)return
  if(name==='use_file'||name==='navigate_to_page'){
   revision++
@@ -234,8 +244,24 @@ createInterface({input:server.stdout}).on('line',line=>{
   requestMeta.run(request.meta,background)
  }
 })
-input.on('close',()=>{clearTimeout(timer);server.stdin.end()})
-server.on('exit',code=>process.exit(code??1))
+function close(){
+ if(closing)return
+ closing=true
+ clearTimeout(timer)
+ server.stdin.end()
+ // Figwright 0.8.1 has its own five-second shutdown watchdog.
+ setTimeout(()=>{
+  if(!uncertain&&!pending.size&&!upstream.size&&guard?.release(server.pid)){
+   server.kill('SIGKILL')
+  }else console.error('[amy-figwright] Child still running. Check relay ownership and activity before recovery.')
+  setTimeout(()=>process.exit(1),1000)
+ },7000)
+}
+input.on('close',close)
+input.on('error',close)
+process.stdout.on('error',close)
+for(const signal of ['SIGINT','SIGTERM','SIGHUP'])process.on(signal,close)
+server.on('exit',code=>{guard?.cleanup();process.exit(code??1)})
 server.on('error',error=>{console.error(error.message);process.exit(1)})
-server.stdin.on('error',()=>process.exit(1))
+server.stdin.on('error',()=>{uncertain=true;close()})
 

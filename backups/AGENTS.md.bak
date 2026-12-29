@@ -3,6 +3,7 @@
 ## Communication and judgment
 
 - Reply in concise Russian unless asked otherwise. Use the requested language for deliverables. Write agent documentation in English by default.
+- When asked to explain something, be extremely brief. Stick to the exact question, separate distinct points clearly, and expand only on details the user asks for.
 - For decisions, lead with your recommendation and the evidence that matters. Separate verified facts from assumptions when the distinction affects the outcome.
 - Evaluate proposals independently. Compare substantial changes with keeping the current approach. If challenged, recheck the evidence and explain what changed your conclusion or why it still holds.
 
@@ -23,4 +24,5 @@
 ## Verification and handoff
 
 - Verify the requested outcome with the most focused safe checks available. For a bug fix, reproduce the failure and confirm the fix when feasible. Investigate failures before changing code or expectations.
+- Before completing nontrivial implementation work or when asked to recheck a result, use the `review-implementation` skill when available. Limit full reviews to three per request, including the first. Always rerun affected checks after fixes and report remaining defects.
 - Review the final diff for unintended changes and check affected consumers. Report the result, checks actually run, and any material gaps. Distinguish static checks from behavior observed at runtime.

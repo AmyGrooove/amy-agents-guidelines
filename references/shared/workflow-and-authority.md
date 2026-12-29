@@ -17,7 +17,7 @@ Complete necessary reversible implementation, safe inspection, and permitted ver
 
 ## Select guidance
 
-Follow project routes. Search symbols and paths first. Verify docs against production code, continuing without missing docs. Group needed sections by file before reading. Reuse earlier reads across skills and review. Fetch only missing, changed or lost context.
+Follow project routes. Search symbols and paths first. Verify docs against code. Continue if missing. Group reads by file and reuse across skills and review. Refresh only missing or changed context.
 
 Select by independent changes or review targets. Skills own scope and results, references own standards. Skip routing evaluations outside routing checks. Dependency reads, mechanical caller updates, proximity, installed libraries and test runs add no owners. Use project rules and this workflow for unmatched tasks. No Amy announcement or routing report. Only explicit requests trigger `route-project-changes` or [standing rules](../../skills/codify-rule/SKILL.md).
 
@@ -29,11 +29,13 @@ Select by independent changes or review targets. Skills own scope and results, r
 
 ## Inspect and implement
 
-Track requirements, preserved contracts, rules and simplest solution internally without imposing plans, files, estimates or approvals. Inspect affected code, existing solutions and callers before proposals or changes. Reuse through valid dependencies. Extend only for concrete needs. Decide unrelated infrastructure separately.
+Track requirements and constraints internally without imposing plans, estimates, files or approvals. Inspect affected code and callers. Reuse through valid dependencies. Extend only for concrete needs. Decide unrelated infrastructure separately.
 
-Check affected owners, layers, entrypoints, inputs, outputs, validation, security, cleanup, lifecycle, concurrency, cache, visibility and errors across scope. Preserve file structure, language and error semantics, conventions and required separate hooks, repositories, DTO mappings and type files. Check relied-on helpers, types, configuration, styles, tokens, dictionaries, transport DTOs and resolved dependencies. Trace import graphs for changed edges, wiring, visibility, ownership or suspected cycles. Expand only for affected boundaries or material uncertainty.
+For bugs, reproduce safely when feasible. Trace the first divergence from expected behavior and test its cause. Recheck the trigger and an unaffected case after repair.
 
-Check consumer compatibility on potential contract or behavior changes. Confirm destination, artifacts, public API and dependency direction on creation. Check neighbors only for unresolved conventions. Before moves or extraction trace production callers, exports and permitted test references. Decide if test-only paths can retire. Keep private code with its owner. For similar cases inspect the requested area and show representative results unless exhaustive inventory requested.
+Trace affected inputs, outputs, validation, security, cleanup, lifecycle, concurrency, cache, visibility and errors. Preserve structure, language and error semantics, conventions and required separate hooks, repositories, DTO mappings and type files. Check relevant helpers, types, configuration, styles, tokens, dictionaries, transport DTOs and dependencies. Trace imports for changed edges, wiring, visibility, ownership or suspected cycles. Expand only for affected boundaries or material uncertainty.
+
+Verify consumers for contract or behavior changes. For creation confirm destination, artifacts, public API and dependency direction. Consult neighbors for unresolved conventions. Before moves or extraction trace callers, exports and permitted test references. Assess obsolete test paths. Keep private code local. Report representative similar cases unless exhaustive inventory requested.
 
 Check resolved versions (fallback lockfile), source and types. Usage and types alone cannot prove runtime behavior. For requested research, unresolved behavior, changing remote contracts, current support, compatibility, migration or material gaps/conflicts follow [external documentation](conditional-workflows.md#external-documentation).
 

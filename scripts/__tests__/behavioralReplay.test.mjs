@@ -4,6 +4,57 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { prepare, report } from '../behavioralReplay.mjs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+for (const [name, files] of Object.entries({
+  'figma-handoff': ['handoff.md'],
+  'design-layout': ['global.scss'],
+  'agent-doc-names': ['agents/index.md', 'agents/accountAlerts.md'],
+})) test('blind scoring checks both file scopes for ' + name, t => {
+  const { directory } = fixture(t);
+  const { run } = prepare(fileURLToPath(new URL('../replay-cases/' + name, import.meta.url)), directory);
+  const project = join(run, 'candidate', 'project');
+  for (const file of files) writeFileSync(join(project, file), 'changed');
+  if (name === 'agent-doc-names') renameSync(join(project, 'agents/dailyReport.md'), join(project, 'agents/weeklyReport.md'));
+  for (const side of ['baseline', 'candidate']) {
+    writeFileSync(join(run, side, 'events.jsonl'), JSON.stringify({ type: 'turn.completed' }));
+  }
+  const script = fileURLToPath(new URL('../compareReplays.mjs', import.meta.url));
+  const compare = (...args) => JSON.parse(execFileSync(process.execPath, [script, ...args], { windowsHide: true }));
+  compare('blind', run);
+  const { summary } = compare('score', run, 'PP');
+  assert.equal(summary.baseline.passed, 0);
+  assert.equal(summary.candidate.passed, 1);
+});
+
+test('versioned blind pairs compare matched usage and reject tampering', t => {
+  const { directory } = fixture(t);
+  const { run } = prepare(fileURLToPath(new URL('../replay-cases/shared-hook', import.meta.url)), directory);
+  const script = fileURLToPath(new URL('../compareReplays.mjs', import.meta.url));
+  const compare = (...args) => JSON.parse(execFileSync(process.execPath, [script, ...args], { windowsHide: true, stdio: 'pipe' }));
+  const stamp = (side, version, model) => writeFileSync(join(run, side, 'version.json'), JSON.stringify({
+    model, version, fingerprint: 'a'.repeat(64)
+  }));
+  for (const [side, input] of [['baseline', 90], ['candidate', 70]]) {
+    writeFileSync(join(run, side, 'events.jsonl'), JSON.stringify({
+      type: 'turn.completed', usage: { input_tokens: input, cached_input_tokens: 10, output_tokens: 30 }
+    }));
+  }
+  stamp('baseline', '1.0.0', 'same');
+  assert.throws(() => compare('blind', run), /distinct releases/);
+  stamp('candidate', '2.0.0', 'different');
+  assert.throws(() => compare('blind', run), /same model/);
+  stamp('candidate', '2.0.0', 'same');
+  writeFileSync(join(run, 'candidate/project/useWindowWidth.ts'), 'changed');
+  assert.equal(compare('blind', run).versions, undefined);
+  const result = compare('score', run, 'PP');
+  assert.equal(result.versions.baseline.version, '1.0.0');
+  assert.deepEqual(result.delta.improved, ['shared-hook']);
+  assert.deepEqual(result.delta.tokens, { input: -20, cached: 0, uncached: -20, output: 0 });
+  stamp('candidate', '2.0.1', 'same');
+  assert.throws(() => compare('score', run, 'PP'), /changed results/);
+});
 
 function fixture(t) {
   const directory = mkdtempSync(join(tmpdir(), 'amy-replay-test-'));

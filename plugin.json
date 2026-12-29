@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "amy-agents-guidelines",
-  "version": "4.18.1",
+  "version": "4.21.3",
   "description": "Amy’s TypeScript, React, NestJS and web design standards, project documentation and two-way Figma workflows with Figwright MCP.",
   "author": {
     "name": "AmyGrooove",

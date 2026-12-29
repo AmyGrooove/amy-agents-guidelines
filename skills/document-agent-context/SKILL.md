@@ -46,4 +46,4 @@ Give each fact one owning topic. Link other routes to it. State reuse conditions
 
 ## Working Method and Verification
 
-Follow applicable instructions and the root index, then relevant routes. Inspect production code directly for stale or missing guidance. Limit maintenance to affected subjects. Verify reachability, route conditions, factual accuracy, consistency and duplication. Search for old paths after renames.
+Follow applicable instructions and the root index. For a representative task, follow the route from `AGENTS.md` to the owning topic and verify the cited symbol or design source. Check affected links, conditions, consistency and duplication. Search for old paths after renames.

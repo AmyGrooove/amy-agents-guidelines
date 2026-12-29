@@ -7,6 +7,8 @@ description: Use when assembling screens, editing variants, binding or initializ
 
 Start with [Figwright context](../figwright-context/SKILL.md). Work only in the requested area. Preserve existing content, overrides, prototype links and library IDs. Editing an instance does not authorize changing all its siblings or publishing the library.
 
+For page assembly with existing instances read only [screen organization](references/component-workflow.md#organize-screens-for-comparison) from the component guide. Load variant authoring only for component work.
+
 ## Choose the scope before writing
 
 - **Page assembly.** Compose existing patterns, variants and styles with instances and nested Auto Layout. Preserve inherited bindings. A screen request alone authorizes no new mains, changes to shared definitions, variables, collections or modes, or publication.

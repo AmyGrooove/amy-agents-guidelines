@@ -9,6 +9,8 @@ On requested documentation initialization (except design-only setup) or adoption
 
 ## Closing Repeated Misses
 
+For generalizable misses use one bullet per issue, e.g. `- [author-scss/literal-color x2] Trigger | Suggested change | Observable check`. Start at x1. Reuse the skill and issue ID, increment once per independent correction, preserve the count on transfer and omit project details. Never increment for rereads, copies or retries. During maintenance run `node scripts/auditGuidance.mjs` in the checkout with any in-scope feedback paths. Review repeated suggestions against their owner and the evidence below. Treat unstructured entries manually.
+
 When feedback shows repeated misses of an applicable rule, verify its application before closing the entry as covered or fixed in either feedback file. Reproduce the original trigger on a representative task in a fresh agent session and a disposable workspace. Use the candidate guidance through its normal discovery route. Give the agent the task and ordinary project context, omitting the feedback under test, the previous correction, and the expected action. Inspect the resulting diff, answer, or tool actions against the entry's observable check.
 
 For a miss, inspect the relevant session events in order: skill read, applicable reference read, then the action and its verification. Use a completed read as evidence, and mark stages unobserved when the record is incomplete. Cite the event or diff that shows the first divergence. Keep the feedback entry free of raw transcripts.

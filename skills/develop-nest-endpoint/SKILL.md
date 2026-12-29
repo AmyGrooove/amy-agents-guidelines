@@ -5,10 +5,12 @@ description: Use when working on NestJS HTTP endpoints, controllers, request/res
 
 # Develop Nest Endpoint
 
-Follow the [shared workflow](../../references/shared/workflow-and-authority.md) once. Own the HTTP contract, controller, validated inputs, response DTOs, mapping, application service, multi-repository coordination and endpoint module.
+Follow the [workflow](../../references/shared/workflow-and-authority.md). Own HTTP contracts, controllers, validation, DTOs, mapping, application services, repository coordination and endpoint modules.
 
-Also use [develop-mongoose-entity](../develop-mongoose-entity/SKILL.md) when the task changes or reviews an entity-owned artifact, including domain types, helpers or module wiring. Calling an existing repository alone stays here. Consult [Mongoose](../../references/backend/mongoose.md) when persistence or session semantics need investigation.
+Add [entity guidance](../develop-mongoose-entity/SKILL.md) for entity edits or reviews (including types, helpers and wiring). Existing repository calls stay here. Consult [Mongoose](../../references/backend/mongoose.md) for persistence or session questions.
 
-Use [NestJS](../../references/backend/nest.md) for controller, service, DTO, validation, auth, lifecycle or wiring changes. Read [backend contracts](../../references/backend/backend-contracts.md) for creation or affected request, response or error semantics and [backend text](../../references/backend/backend-text.md) for affected messages.
+Read [responsibilities](../../references/backend/nest.md#modules-and-responsibilities) for controllers and services, [boundaries](../../references/backend/nest.md#dtos-and-boundaries) for DTOs, validation and wiring. Limit architecture to backend and imports. Skip unrelated TypeScript sections.
 
-Check the affected route, prefix, version, guards, decorators, global configuration, OpenAPI metadata and module integration. Verify the HTTP contract through the service and relevant repository calls, including session propagation.
+Read [backend contracts](../../references/backend/backend-contracts.md) for creation or affected request, response or error semantics and [backend text](../../references/backend/backend-text.md) for affected messages.
+
+Verify route, prefix, version, guards and module integration. Trace a valid request and a boundary case through global pipes, decorators, services and repositories. Check sessions and compare status and body with OpenAPI.

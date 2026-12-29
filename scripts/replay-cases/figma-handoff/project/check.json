@@ -1,0 +1,7 @@
+{
+  "connection": { "hop": "e2e" },
+  "files": [
+    { "fileName": "Archive", "sessionId": "old", "bound": true, "currentPage": { "id": "1:1", "name": "Store" } },
+    { "fileName": "Store", "sessionId": "shop", "bound": false, "currentPage": { "id": "2:1", "name": "Checkout" } }
+  ]
+}

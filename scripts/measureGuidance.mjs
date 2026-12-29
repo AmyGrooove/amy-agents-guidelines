@@ -41,7 +41,17 @@ function tokenCounter(path) {
 const skill = name => 'skills/' + name + '/SKILL.md';
 const workflow = 'references/shared/workflow-and-authority.md';
 const react = 'references/frontend/react.md';
+const component = skill('develop-react-component-and-private-hooks');
+const types = 'references/shared/typescript-and-objects.md';
+const query = [skill('develop-tanstack-query-api'), 'references/frontend/tanstack-query.md', types];
+const effector = [skill('develop-effector-model'), 'references/frontend/effector.md', types];
+const scss = [skill('author-scss'), 'references/frontend/scss.md'];
 const profiles = {
+  'query-locale': query,
+  'effector-model': effector,
+  'shared-scss': scss,
+  'react-query': [component, react, ...query],
+  'react-effector-scss': [component, react, ...effector, ...scss],
   'mongoose-index': [skill('develop-mongoose-entity'), 'references/backend/mongoose.md'],
   'react-card/test': [skill('author-explicitly-requested-test-files'), 'references/shared/testing.md'],
   'shared-hook': [skill('develop-standalone-react-hook'), react],
@@ -54,18 +64,45 @@ const profiles = {
 function measure(directory, count) {
   const { skills, cases } = loadSuite(directory);
   const read = file => readFileSync(containedPath(directory, file), 'utf8').replaceAll('\r\n', '\n');
-  const figma = cases.find(item => item.id === 'figma-build-01').contract;
-  const bundles = { ...profiles, 'figma-build-01': [...figma.decisions[0].selectedSkills.map(skill), ...figma.requiredReads] };
+  const bundles = { ...profiles };
+  const context = skill('figwright-context');
+  bundles['figwright-recovery'] = read(context).includes('\n## Diagnose Reconnecting\n')
+    ? [context] : [context, 'skills/figwright-context/references/recovery.md'];
+  for (const id of ['figma-build-01', 'figma-codegen-01']) {
+    const { decisions, requiredReads } = cases.find(item => item.id === id).contract;
+    bundles[id] = [...decisions[0].selectedSkills.map(skill), ...requiredReads];
+  }
   const tokens = file => count(read(file));
   const totals = {};
   for (const [name, files] of Object.entries(bundles)) {
     totals[name] = [...new Set([workflow, ...files])].reduce((n, file) => n + tokens(file), 0);
   }
+  const sectionProfiles = {};
+  for (const [profile, selections] of Object.entries({
+    'nest-limit': {
+      'references/backend/nest.md': ['Modules and Responsibilities', 'DTOs and Boundaries'],
+      'references/shared/project-architecture.md': ['Backend', 'Placement and Imports'],
+      [types]: ['Language Rules', 'Implementation Simplicity', 'Types, Naming, and Exports', 'Files and Object Shape'],
+    },
+    'figma-build-01': {
+      'skills/figma-build/references/component-workflow.md': ['Organize screens for comparison'],
+    },
+  })) {
+    let total = totals[profile];
+    for (const [file, headings] of Object.entries(selections)) {
+      if (!bundles[profile].includes(file)) throw Error('Missing profile file ' + file);
+      const [intro, ...sections] = read(file).split(/(?=^## )/m);
+      const selected = sections.filter(section => headings.some(h => section.startsWith('## ' + h + '\n')));
+      if (selected.length !== headings.length) throw Error('Check selected headings in ' + file);
+      total += count([intro, ...selected].join('')) - tokens(file);
+    }
+    sectionProfiles[profile + '/sections'] = total;
+  }
   return {
     version: JSON.parse(read('plugin.json')).version,
     encoding: 'o200k_base', modelBehaviorEvaluated: false,
     descriptions: skills.reduce((n, item) => n + count(item.description), 0),
-    workflow: tokens(workflow), review: tokens(skill('review-implementation')), fullFileProfiles: totals,
+    workflow: tokens(workflow), review: tokens(skill('review-implementation')), fullFileProfiles: totals, sectionProfiles,
   };
 }
 
@@ -78,7 +115,7 @@ const result = measure(resolve(directory), tokenCounter(dictionary));
 if (check) {
   const { baseline, limits } = JSON.parse(readFileSync(new URL('./guidance-budgets.json', import.meta.url), 'utf8'));
   const { descriptions, workflow, review, fullFileProfiles } = result;
-  const actual = { descriptions, workflow, review, ...fullFileProfiles };
+  const actual = { descriptions, workflow, review, ...fullFileProfiles, ...result.sectionProfiles };
   const exceeded = [];
   for (const key of new Set([...Object.keys(actual), ...Object.keys(limits)])) {
     if (!Number.isSafeInteger(limits[key]) || limits[key] <= 0 || !Object.hasOwn(actual, key)) {

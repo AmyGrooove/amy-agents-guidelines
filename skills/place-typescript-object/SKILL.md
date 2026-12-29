@@ -9,4 +9,4 @@ Follow the [shared workflow](../../references/shared/workflow-and-authority.md) 
 
 Trace responsibility, actual or intended consumers, aliases, indexes and relevant graph edges. Read a domain reference only when framework ownership determines placement.
 
-Recommend one destination, allowed dependencies, a minimal public API and required import migrations. Verify the resulting graph is acyclic. For a requested move also apply the owning artifact skill.
+Recommend one destination, allowed dependencies, a minimal public API and required import migrations. Trace proposed edges back through re-exports for cycles. For requested moves apply the owning skill, check old import paths and verify consumers resolve the new entrypoint.

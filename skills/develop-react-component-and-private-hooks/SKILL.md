@@ -1,11 +1,11 @@
 ---
 name: develop-react-component-and-private-hooks
-description: Use when building, reviewing or fixing React components. Read this skill alone for conditional fetching via existing options. Covers JSX, props, local stores, helpers, SCSS Modules and private hooks. Skip mechanical API adaptations and standalone hooks.
+description: Use when working on React components, private hooks, local stores or SCSS Modules. Own conditional loading via existing options. Skip mechanical API edits and standalone hooks.
 ---
 
 # Develop React Component
 
-Follow the [shared workflow](../../references/shared/workflow-and-authority.md) once. If only the caller decides when to fetch through an existing option, skip API guidance. Keep private hooks, stores, helpers, components and SCSS Modules local. Route shared Sass to [author-scss](../author-scss/SKILL.md) and requested [stories](../author-storybook-story/SKILL.md) or [tests](../author-explicitly-requested-test-files/SKILL.md) to their owners.
+Follow the [shared workflow](../../references/shared/workflow-and-authority.md) once. A caller changing only `enabled` or error presentation stays here. Add [Query](../develop-tanstack-query-api/SKILL.md) for independent API changes. Keep private hooks, stores, helpers, components and SCSS Modules local. Route shared Sass to [author-scss](../author-scss/SKILL.md) and requested [stories](../author-storybook-story/SKILL.md) or [tests](../author-explicitly-requested-test-files/SKILL.md) to their owners.
 
 Inspect affected props and behavior. On creation, check installed primitives and provide the component's public props, owned logic, styles, accessible interaction and public entrypoint. In a multi-step dialog, trace the affected step through shared state and navigation.
 

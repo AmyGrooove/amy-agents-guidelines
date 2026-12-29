@@ -1,12 +1,14 @@
 ---
 name: develop-tanstack-query-api
-description: Use when TanStack Query hooks, requests, mutations, types, keys or invalidation need work. Skip React callers controlling fetch timing, standalone fetch and backend.
+description: Use when developing or reviewing TanStack Query requests, hooks, types, mutations, keys or invalidation. Skip caller-only loading or display changes, standalone fetch and backend.
 ---
 
 # Develop TanStack Query API
 
-Follow the [shared workflow](../../references/shared/workflow-and-authority.md) once. Keep the raw request, request and response types, hook and cache key together for one API object. Export the raw request and query or mutation hook. Standalone requests outside such an object follow their own owner, falling back to [develop-typescript-object](../develop-typescript-object/SKILL.md).
+If only the component decides when to fetch or how to display results via an existing API, stop here. Use [React](../develop-react-component-and-private-hooks/SKILL.md) without loading API references.
 
-Read [TanStack Query](../../references/frontend/tanstack-query.md) for request and hook structure, keys, cache, cancellation or mutations. Trace key consumers and matching invalidations. Own mechanical caller updates. Check completeness and cache separation. Changed key signatures trigger the workflow's TypeScript rules. Key-only edits skip HTTP guidance.
+Follow the [shared workflow](../../references/shared/workflow-and-authority.md) once. Keep the raw request, types, hook and key together. Own mechanical caller updates. Route standalone requests without a specific owner to [TypeScript](../develop-typescript-object/SKILL.md).
+
+Read [TanStack Query](../../references/frontend/tanstack-query.md). For key changes vary each relevant input and check which entries should share data. Trace consumers and invalidations to confirm intended matches and exclusions. Apply TypeScript rules to changed signatures. Key-only edits skip HTTP guidance.
 
 For creation or changes to requests, responses, errors or transport, read [backend contracts](../../references/backend/backend-contracts.md). Check DTO and error compatibility, the request utility and applicable authentication and cancellation behavior.
